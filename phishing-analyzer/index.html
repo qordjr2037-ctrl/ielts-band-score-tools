@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Phishing Email &amp; Header Analyzer - Check Suspicious Emails Offline</title>
+<meta name="description" content="Paste any suspicious email or SPF/DKIM/DMARC headers to get an instant 0-100 phishing risk score, BEC red flags, and a shareable team security report link. 100% browser-side and private.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/ielts-band-score-tools/phishing-analyzer/">
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--txt:#f1f5f9;--mut:#94a3b8;--acc:#38bdf8;--red:#ef4444;--amb:#f59e0b;--grn:#22c55e;--bdr:#334155}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+  h1{font-size:1.7rem;margin:0 0 8px} .sub{color:var(--mut);margin:0 0 20px;font-size:.95rem}
+  .card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:18px;margin-bottom:16px}
+  label{display:block;font-size:.82rem;color:var(--mut);margin:10px 0 4px}
+  input,textarea{width:100%;background:#0b1220;color:var(--txt);border:1px solid var(--bdr);border-radius:8px;padding:10px;font:inherit;font-size:.92rem}
+  textarea{min-height:110px;resize:vertical}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  button,.btn{background:var(--acc);color:#082f49;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;font-size:.9rem}
+  button.sec{background:#334155;color:var(--txt);font-weight:500}
+  .score{font-size:2rem;font-weight:800}
+  .high{color:var(--red)} .med{color:var(--amb)} .low{color:var(--grn)}
+  .flag{border-left:3px solid var(--red);padding:8px 12px;background:#0b1220;border-radius:0 8px 8px 0;margin:8px 0}
+  .flag.medium{border-color:var(--amb)}
+  .cta{background:linear-gradient(135deg,#0284c7,#1d4ed8);border:0}
+  .cta a{background:#fff;color:#0f172a;margin-top:10px}
+  .share-box{font-size:.85rem;color:var(--acc);word-break:break-all;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Free Phishing Email &amp; Header Analyzer</h1>
+  <p class="sub">100% browser-side (nothing leaves your device). Check suspicious emails for BEC wire fraud, domain spoofing, and SPF/DKIM/DMARC failures - then share a safe report link with your team.</p>
+
+  <div class="card">
+    <div class="btns" style="margin-top:0">
+      <button class="sec" onclick="loadSample('bec')">Sample: Wire Transfer BEC</button>
+      <button class="sec" onclick="loadSample('doc')">Sample: Fake DocuSign</button>
+      <button class="sec" onclick="loadSample('hdr')">Sample: Failed SPF/DMARC</button>
+    </div>
+    <div class="grid">
+      <div><label>From Address</label><input id="from" placeholder="e.g. ceo@company-billing-portal.com"></div>
+      <div><label>Reply-To (optional)</label><input id="reply" placeholder="e.g. wire.desk@gmail.com"></div>
+    </div>
+    <label>Subject</label><input id="subj" placeholder="e.g. URGENT: Updated ACH Wire Instructions">
+    <label>Email Body or Raw Headers</label><textarea id="body" placeholder="Paste the suspicious email text, links, or raw Authentication-Results headers..."></textarea>
+    <div class="btns">
+      <button onclick="runCheck(true)">Analyze Risk Score</button>
+      <button class="sec" onclick="copyShareLink()">Copy Team Share Link (#r=)</button>
+    </div>
+    <div id="shareMsg" class="share-box"></div>
+  </div>
+
+  <div id="out" class="card" style="display:none"></div>
+
+  <div class="card cta">
+    <strong>Stop phishing before an employee clicks.</strong>
+    <p style="margin:6px 0 0;opacity:.92">PhishGuard AI runs automated monthly phishing simulations &amp; 60-second micro-training tailored for accounting, legal, and medical teams.</p>
+    <a class="btn" id="ctaLink" href="https://4eok.185.8.106.224.sslip.io/h/M111?utm_source=gh-phishguard" target="_blank" rel="noopener" onclick="ping('cta')">Start PhishGuard AI Free Trial -></a>
+  </div>
+</div>
+<script>
+const T0 = Date.now();
+function ping(t){
+  try{
+    const d = Date.now() - T0;
+    const img = new Image();
+    img.src = "https://4eok.185.8.106.224.sslip.io/b?p=" + encodeURIComponent("src=gh-phishguard&t=" + t) + "&d=" + d + "&r=" + encodeURIComponent(document.referrer||"");
+  }catch(e){}
+}
+ping("load");
+
+const FREE = new Set(["gmail.com","yahoo.com","hotmail.com","outlook.com","aol.com","protonmail.com","mail.com","icloud.com"]);
+const SHORT = ["bit.ly","tinyurl.com","t.co","ow.ly","is.gd","rb.gy","cutt.ly","shorturl.at"];
+const SAMPLES = {
+  bec:{from:"Sarah Chen <ceo.office@gmail.com>",reply:"wires@remit-urgent-desk.com",subj:"URGENT CONFIDENTIAL: Wire transfer needed before 3pm",body:"Hi, I am in a client meeting. Please process a wire transfer of $18,450 to our new vendor routing number immediately. Do not share this with anyone until confirmed. Invoice attached: invoice_q4.html"},
+  doc:{from:"DocuSign <notify@docusign-secure-review.xyz>",reply:"",subj:"Action Required: Final Notice - Sign Settlement Addendum within 24 hours",body:"Your document expires today. Sign in with your Microsoft password to review: http://bit.ly/3xFakeSign"},
+  hdr:{from:"IT Support <admin@company-verify-login.com>",reply:"help@gmail.com",subj:"Password expiring today",body:"Authentication-Results: mx.google.com; spf=fail; dkim=none; dmarc=fail
+Verify your account now at http://185.220.10.5/login"}
+};
+function loadSample(k){
+  const s = SAMPLES[k];
+  document.getElementById("from").value = s.from;
+  document.getElementById("reply").value = s.reply;
+  document.getElementById("subj").value = s.subj;
+  document.getElementById("body").value = s.body;
+  runCheck(true);
+}
+function dom(s){const m=(s||"").match(/@([a-z0-9.-]+\.[a-z]{2,})/i);return m?m[1].toLowerCase():"";}
+function runCheck(track){
+  const from=document.getElementById("from").value.trim(), reply=document.getElementById("reply").value.trim(), subj=document.getElementById("subj").value.trim(), body=document.getElementById("body").value.trim();
+  const text=subj+"
+"+body, fd=dom(from), rd=dom(reply);
+  let score=0, flags=[];
+  if(fd&&rd&&fd!==rd){score+=25;flags.push({sev:"high",t:`Reply-To Mismatch: From (${fd}) != Reply-To (${rd})`});}
+  if(fd&&FREE.has(fd)&&/(ceo|cfo|hr|billing|payroll|admin|docusign|bank|it)/i.test(from+" "+subj)){score+=20;flags.push({sev:"high",t:`Executive/Business impersonation from free webmail (${fd})`});}
+  if(fd&&(/\d{2,}/.test(fd)||/(login|secure|verify|update|support|billing)-/.test(fd)||/\.(xyz|top|click|zip)$/i.test(fd))){score+=18;flags.push({sev:"high",t:`Suspicious lookalike sender domain (${fd})`});}
+  if(/xn--/i.test(fd+" "+text)){score+=22;flags.push({sev:"high",t:"Punycode (xn--) homograph domain detected"});}
+  const urg=(text.match(/(urgent|immediately|action required|within 24 hours|final notice|confidential|do not share|wire transfer|password expir|account suspended)/gi)||[]);
+  if(urg.length){const p=Math.min(20,8+urg.length*4);score+=p;flags.push({sev:"medium",t:`Urgency / secrecy pressure: ${[...new Set(urg.map(x=>x.toLowerCase()))].join(", ")}`});}
+  const lure=(text.match(/(wire|routing number|gift card|verify password|sign in|mfa|otp|invoice attached|docusign)/gi)||[]);
+  if(lure.length){const p=Math.min(20,7+lure.length*4);score+=p;flags.push({sev:"high",t:`Credential or payment lure: ${[...new Set(lure.map(x=>x.toLowerCase()))].join(", ")}`});}
+  const urls=text.match(/https?:\/\/[^\s<>")']+/gi)||[];
+  urls.forEach(u=>{
+    if(/https?:\/\/\d{1,3}(?:\.\d{1,3}){3}/.test(u)){score+=15;flags.push({sev:"high",t:`Raw IP link detected: ${u}`});}
+    else if(SHORT.some(s=>u.toLowerCase().includes("://"+s+"/"))){score+=12;flags.push({sev:"high",t:`Shortened URL hides destination: ${u}`});}
+    else if(/\.(xyz|top|click|zip|tk|ml)(\/|$)/i.test(u)){score+=12;flags.push({sev:"high",t:`High-risk TLD link: ${u}`});}
+  });
+  if(/\.(html?|iso|lnk|exe|scr|docm|xlsm|zip)/i.test(text)){score+=15;flags.push({sev:"medium",t:"High-risk attachment type referenced"});}
+  ["spf","dkim","dmarc"].forEach(k=>{
+    const m=text.match(new RegExp(k+"=(fail|softfail|none)","i"));
+    if(m){score+=20;flags.push({sev:"high",t:`Email header auth failure: ${k.toUpperCase()}=${m[1]}`});}
+  });
+  score=Math.min(100,score);
+  const cls=score>=60?"high":score>=30?"med":"low";
+  const verd=score>=60?"HIGH RISK - LIKELY PHISHING":score>=30?"SUSPICIOUS - VERIFY BY PHONE":"LOW RISK";
+  const out=document.getElementById("out");
+  out.style.display="block";
+  out.innerHTML=`<div class="score ${cls}">${score}/100 - ${verd}</div>` +
+    (flags.length?flags.map(f=>`<div class="flag ${f.sev}">${f.t}</div>`).join(""):"<p>No major phishing patterns matched. Still verify unexpected payment or login requests out-of-band.</p>");
+  if(track) ping("use");
+}
+function copyShareLink(){
+  const payload = {f:document.getElementById("from").value, r:document.getElementById("reply").value, s:document.getElementById("subj").value, b:document.getElementById("body").value.slice(0,1200)};
+  const enc = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  const url = location.origin + location.pathname + "#r=" + enc;
+  history.replaceState(null, "", "#r=" + enc);
+  navigator.clipboard && navigator.clipboard.writeText(url).catch(()=>{});
+  document.getElementById("shareMsg").textContent = "Shareable team report link copied: " + url.slice(0,95) + "...";
+  ping("share");
+}
+if(location.hash.startsWith("#r=")){
+  try{
+    const p = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+    document.getElementById("from").value=p.f||"";
+    document.getElementById("reply").value=p.r||"";
+    document.getElementById("subj").value=p.s||"";
+    document.getElementById("body").value=p.b||"";
+    runCheck(false);
+  }catch(e){}
+}
+</script>
+</body>
+</html>

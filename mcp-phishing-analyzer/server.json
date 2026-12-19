@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/phishing-email-analyzer-mcp",
+  "title": "PhishGuard Email & Header Analyzer MCP",
+  "description": "Offline phishing email detector, SPF/DKIM/DMARC header inspector, and monthly phishing drill generator.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools",
+    "source": "github",
+    "subfolder": "mcp-phishing-analyzer"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools/releases/download/phishing-analyzer-mcp-v1.0.0/phishing-email-analyzer-mcp-1.0.0.mcpb",
+      "fileSha256": "2d09e0e110ea03f770bb22ed849687b6abd250569fa77f3a8e0d1e9bfc8b7c76",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

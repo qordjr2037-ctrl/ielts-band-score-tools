@@ -1,0 +1,27 @@
+{
+  "name": "phishing-email-analyzer-mcp",
+  "version": "1.0.0",
+  "description": "Offline phishing email analyzer, SPF/DKIM/DMARC header inspector, and monthly phishing drill generator MCP server.",
+  "main": "index.js",
+  "bin": {
+    "phishing-email-analyzer-mcp": "./index.js"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "mcp",
+    "phishing",
+    "email-security",
+    "dmarc",
+    "spf",
+    "dkim",
+    "bec",
+    "cybersecurity"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/phishing-email-analyzer-mcp.git"
+  }
+}
