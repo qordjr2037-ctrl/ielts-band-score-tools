@@ -41,8 +41,8 @@
       <input type="hidden" name="consent" value="on">
       <input type="hidden" name="website" value="">
       <input type="hidden" name="utm_source" value="gh-phishguard-2">
-      <input type="email" name="email" placeholder="Email (optional, for copy)" style="padding:6px 9px;border-radius:6px;border:1px solid #93c5fd;font-size:12px;min-width:170px;color:#0f172a;">
-      <button type="submit" name="plan" value="free" style="background:#22c55e;color:#052e16;font-weight:800;border:none;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:12px;">Free 1-Click Audit (5s)</button>
+      <button type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff;font-weight:800;border:none;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:12px;">Free 1-Click Audit (5s)</button>
+      <details class="cs-email-fold" style="display:inline-block;font-size:11px;color:#475569;margin-left:4px;"><summary style="cursor:pointer;text-decoration:underline;user-select:none;padding:3px 4px;">+ Email copy (optional)</summary><div style="margin-top:4px;"><input type="email" name="email" placeholder="Email (optional, for copy)" style="padding:6px 9px;border-radius:6px;border:1px solid #93c5fd;font-size:12px;min-width:170px;color:#0f172a;"></div></details>
       <button type="submit" name="plan" value="pro" style="background:#38bdf8;color:#0f172a;font-weight:800;border:none;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:12px;">Full Pro ($19.99 →)</button>
       <a href="https://4eok.185.8.106.224.sslip.io/h/M111?utm_source=gh-phishguard-2" target="_blank" rel="noopener" onclick="try{navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'/h/M111?src=gh-phishguard-2&t=cta',e:'cta',d:100,a:1,r:location.href.slice(0,120)}))}catch(e){}" style="color:#bae6fd;font-size:11px;text-decoration:underline;margin-left:2px;">Details</a>
     </form>
@@ -59,8 +59,8 @@
       <input type="hidden" name="consent" value="on">
       <input type="hidden" name="org" value="Personal / Small Business Inbox">
       <input type="hidden" name="suspicious" value="Suspicious email headers & BEC link verification">
-      <input type="email" name="email" placeholder="Your email for instant report" style="padding:6px 9px;border-radius:6px;border:1px solid #93c5fd;font-size:12px;min-width:185px;color:#0f172a;">
-      <button type="submit" name="plan" value="free" style="background:#38bdf8;color:#0f172a;font-weight:800;border:none;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:12px;">Free Sample →</button>
+      <button type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff;font-weight:800;border:none;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:12px;">Free Sample →</button>
+      <details class="cs-email-fold" style="display:inline-block;font-size:11px;color:#475569;margin-left:4px;"><summary style="cursor:pointer;text-decoration:underline;user-select:none;padding:3px 4px;">+ Email copy (optional)</summary><div style="margin-top:4px;"><input type="email" name="email" placeholder="Your email for instant report" style="padding:6px 9px;border-radius:6px;border:1px solid #93c5fd;font-size:12px;min-width:185px;color:#0f172a;"></div></details>
       <button type="submit" name="plan" value="pro" style="background:#f59e0b;color:#0f172a;font-weight:800;border:none;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:12px;">1-Click Pro Report →</button>
       <a href="https://4eok.185.8.106.224.sslip.io/h/M111?utm_source=gh-phishguard" target="_blank" rel="noopener" onclick="try{navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'/h/M111?src=gh-phishguard&t=cta',e:'cta',d:100,a:1,r:location.href.slice(0,120)}))}catch(e){}" style="color:#bae6fd;text-decoration:underline;font-size:12px;margin-left:4px;">Details →</a>
     </form>
@@ -356,5 +356,30 @@ body{padding-bottom:74px!important}
   }
 })();</script>
 
+<script data-cs-r46-1tap="1">
+(function(){
+  if (window._cs1TapFreeSubmit) return;
+  window._cs1TapFreeSubmit = function(btn, src, hyp) {
+    try {
+      var ua = navigator.userAgent || '';
+      if (/Edg\/(1[2-8])\./.test(ua) || navigator.webdriver) return false;
+      navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b', JSON.stringify({
+        p: '/h/' + hyp + '?src=' + src + '&t=use-result-cta',
+        r: document.referrer || location.search || location.hash || ''
+      }));
+    } catch (e) {}
+    var f = document.querySelector('#cs-express-bar form') || document.querySelector('form[action*="/order"]');
+    if (f) {
+      try { f.dispatchEvent(new Event('mousedown', {bubbles:true})); } catch(e) {}
+      var subBtn = f.querySelector('button[type="submit"][value="free"]') || f.querySelector('button[type="submit"]');
+      if (subBtn) { subBtn.click(); return false; }
+      f.submit();
+      return false;
+    }
+    window.open('https://4eok.185.8.106.224.sslip.io/h/' + hyp + '?utm_source=' + src + '&utm_medium=result-1tap', '_blank');
+    return false;
+  };
+})();
+</script>
 </body>
 </html>
