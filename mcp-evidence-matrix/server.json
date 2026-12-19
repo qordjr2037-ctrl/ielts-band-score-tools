@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/evidence-matrix-mcp",
+  "title": "Evidence Matrix & PICO Grader MCP",
+  "description": "Offline PICO extractor, Oxford CEBM grader, evidence matrix & PubMed alert query MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools",
+    "source": "github",
+    "subfolder": "mcp-evidence-matrix"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools/releases/download/evidence-matrix-mcp-v0.1.0/evidence-matrix-mcp-0.1.0.mcpb",
+      "fileSha256": "5ff0d9e932dcb24fa54411f18e6b3b1e0d1d57b931f121f49c294bd3370872cc",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

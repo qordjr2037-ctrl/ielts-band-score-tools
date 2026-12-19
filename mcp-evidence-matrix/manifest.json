@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "evidence-matrix-mcp",
+  "display_name": "Evidence Matrix & PICO Grader MCP",
+  "version": "0.1.0",
+  "description": "Extract PICO elements, grade Oxford CEBM evidence levels (1a-5), flag risk of bias, build Markdown/CSV evidence matrices, and generate PubMed/OpenAlex alert queries offline.",
+  "author": {
+    "name": "PaperRadar by DeskWorks AI",
+    "url": "https://4eok.185.8.106.224.sslip.io/h/M109?utm_source=mcp-registry&utm_medium=manifest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools"
+  },
+  "homepage": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools/tree/main/mcp-evidence-matrix",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/evidence-matrix-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/evidence-matrix-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "extract_pico_and_grade",
+      "description": "Extract PICO elements, study design, sample size, key stats, Oxford CEBM level (1a-5), and bias flags from a paper abstract offline."
+    },
+    {
+      "name": "build_evidence_matrix",
+      "description": "Synthesize multiple papers into a Markdown or CSV evidence matrix with CEBM distribution and conflict/heterogeneity flags."
+    },
+    {
+      "name": "generate_search_alert_queries",
+      "description": "Generate Boolean search and alert queries for PubMed, Google Scholar, Semantic Scholar, and OpenAlex from PICO terms."
+    }
+  ]
+}

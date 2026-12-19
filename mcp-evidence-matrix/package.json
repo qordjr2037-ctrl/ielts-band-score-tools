@@ -1,0 +1,13 @@
+{
+  "name": "evidence-matrix-mcp",
+  "version": "0.1.0",
+  "description": "Offline PICO extractor, Oxford CEBM evidence grader, evidence matrix builder & PubMed/OpenAlex alert query generator MCP server.",
+  "main": "bin/evidence-matrix-mcp.js",
+  "bin": {
+    "evidence-matrix-mcp": "bin/evidence-matrix-mcp.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
