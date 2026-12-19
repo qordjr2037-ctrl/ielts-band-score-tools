@@ -1,5 +1,7 @@
 # AWS SAA-C03 Exam Prep & Score Calculator MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-qordjr2037-ctrl-ielts-band-score-tools-effef1b5/badge.svg)](https://www.tensorblock.co/mcp/servers/github-qordjr2037-ctrl-ielts-band-score-tools-effef1b5)
+
 Offline Model Context Protocol (MCP) server for **AWS Certified Solutions Architect – Associate (SAA-C03)** candidates. Works with Claude Desktop (`.mcpb` one-click bundle), Cursor, and any MCP-compatible client.
 
 ## Tools
