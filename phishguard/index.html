@@ -311,6 +311,14 @@ if (location.hash.startsWith('#r=')) {
     runCheck(false);
   } catch (_) {}
 }
+else {
+  document.getElementById('from').value = 'Microsoft 365 Security <alerts@micros0ft-verify-auth.top>';
+  document.getElementById('replyTo').value = 'support.desk@gmail.com';
+  document.getElementById('subject').value = 'URGENT: Your Microsoft 365 password expires in 2 hours';
+  document.getElementById('body').value = 'Your account will be suspended unless you verify your password immediately at https://microsoft.verify-login.top/reset';
+  runCheck(false);
+}
+
 </script>
 
 <!-- cs-r35-dual-dwell-beacon -->
