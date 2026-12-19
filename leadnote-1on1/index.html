@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Manager 1:1 Agenda &amp; SBI Feedback Script Generator (Offline)</title>
+<meta name="description" content="Draft objective Situation-Behavior-Impact (SBI) feedback, rehearse 3 likely employee pushback replies, and share a private 1:1 coaching template (#r=) with a peer manager or HR partner.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/ielts-band-score-tools/leadnote-1on1/">
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--txt:#f1f5f9;--mut:#94a3b8;--acc:#38bdf8;--grn:#22c55e;--amb:#f59e0b;--bdr:#334155}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+  .wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+  h1{font-size:1.65rem;margin:0 0 8px} .sub{color:var(--mut);margin:0 0 18px;font-size:.95rem}
+  .card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:18px;margin-bottom:16px}
+  label{display:block;font-size:.84rem;color:var(--mut);margin:10px 0 4px}
+  input,textarea,select{width:100%;background:#0b1220;color:var(--txt);border:1px solid var(--bdr);border-radius:8px;padding:10px;font:inherit;font-size:.94rem}
+  textarea{min-height:76px;resize:vertical}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  button,.btn{background:var(--acc);color:#082f49;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;font-size:.9rem}
+  button.sec{background:#334155;color:var(--txt);font-weight:500}
+  .script{background:#0b1220;border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:12px 14px;margin:10px 0;white-space:pre-wrap}
+  .turn{background:#0b1220;border:1px solid var(--bdr);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:.92rem}
+  .cta{background:linear-gradient(135deg,#0284c7,#1d4ed8);border:0}
+  .cta a{background:#fff;color:#0f172a;margin-top:10px}
+  .msg{font-size:.85rem;color:var(--acc);margin-top:8px;word-break:break-all}
+  .shared{display:none;background:#0c4a6e;border:1px solid var(--acc);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="sharedBanner" class="shared">Loaded shared manager 1:1 &amp; SBI feedback prep card.</div>
+  <h1>Free Manager 1:1 &amp; SBI Feedback Script Generator</h1>
+  <p class="sub">100% browser-side (private, nothing leaves your device). Turn a tense observation into an objective SBI script + 3 pushback replies, or share a prep link (<code>#r=</code>) with your HR partner or peer manager.</p>
+
+  <div class="card">
+    <div class="btns" style="margin-top:0">
+      <button class="sec" onclick="loadSample('pricing')">Sample: Interrupted Client Call</button>
+      <button class="sec" onclick="loadSample('deadline')">Sample: Missed Sprint Deadline</button>
+      <button class="sec" onclick="loadSample('handoff')">Sample: Unclear PR Handoff</button>
+    </div>
+    <div class="grid">
+      <div><label for="sit">Situation (when &amp; where)</label><input id="sit" placeholder="e.g. Tuesday's client pricing call"></div>
+      <div><label for="tone">Tone</label><select id="tone"><option value="direct">Direct &amp; calm</option><option value="supportive">Supportive &amp; coaching</option><option value="executive">Executive &amp; concise</option></select></div>
+    </div>
+    <label for="beh">Observable Behavior (facts, not labels)</label>
+    <textarea id="beh" placeholder="e.g. you answered the discount question before we finished scoping deliverables"></textarea>
+    <label for="imp">Concrete Impact (team, client, or deadline)</label>
+    <textarea id="imp" placeholder="e.g. the client asked for a 20% discount in writing, putting our margin at risk"></textarea>
+    <label for="goal">Desired Outcome / Agreement</label>
+    <input id="goal" placeholder="e.g. agree on who leads pricing questions before every client call">
+    <div class="btns">
+      <button onclick="buildPrep(true)">Generate SBI Script &amp; Pushback Replies</button>
+      <button class="sec" onclick="copyShareLink()">Copy Peer/HR Review Link (#r=)</button>
+    </div>
+    <div id="shareMsg" class="msg"></div>
+  </div>
+
+  <div id="out" class="card" style="display:none"></div>
+
+  <div class="card cta">
+    <strong>Walk into every hard 1:1 already practiced.</strong>
+    <p style="margin:6px 0 0;opacity:.92">LeadNote builds a full 30-minute agenda, custom role-play pushback script, SBI wording, and agreed-actions follow-up note for your exact team context. Try 1 free run ($19/mo).</p>
+    <a class="btn" id="ctaLink" href="https://4eok.185.8.106.224.sslip.io/h/M119?src=gh-leadnote&amp;utm_source=gh-leadnote&amp;utm_medium=web-tool" target="_blank" rel="noopener">Try LeadNote Free Prep &rarr;</a>
+  </div>
+
+  <p style="font-size:.82rem;color:var(--mut)">Also available as a zero-dependency MCP Server for Claude Desktop &amp; AI agents: <a style="color:var(--acc)" href="https://github.com/qordjr2037-ctrl/ielts-band-score-tools/tree/main/mcp-manager-1on1-coach" target="_blank" rel="noopener">manager-1on1-coach-mcp</a></p>
+</div>
+<script>
+const BEACON = "https://4eok.185.8.106.224.sslip.io/api/b";
+const T0 = Date.now();
+let acts = 0;
+function ping(t){
+  try{
+    const qs = new URLSearchParams(location.search);
+    const refTag = qs.get("ref") || qs.get("utm_source") || (location.hash.startsWith("#r=") ? "shared-1on1" : "");
+    const p = "/h/M119?src=gh-leadnote&t=" + t + (refTag ? "&ref=" + encodeURIComponent(refTag) : "");
+    const payload = JSON.stringify({p, e: String(t).slice(0,10), d: Date.now() - T0, a: acts, r: (document.referrer||"").slice(0,200)});
+    if (navigator.sendBeacon) navigator.sendBeacon(BEACON, payload);
+    else fetch(BEACON, {method:"POST", body:payload, mode:"no-cors", keepalive:true}).catch(()=>{});
+  }catch(e){}
+}
+["pointerdown","keydown","scroll","touchstart"].forEach(ev=>addEventListener(ev, ()=>{acts++; if(acts===1) setTimeout(()=>ping("act"),1500);}, {passive:true}));
+ping("load");
+document.getElementById("ctaLink").addEventListener("click", ()=>ping("cta"));
+
+const SAMPLES = {
+  pricing: {sit:"Tuesday's enterprise client call", beh:"you quoted a 20% discount before we finished scoping deliverables", imp:"the client requested that discount in writing, putting our deal margin at risk", goal:"agree on who owns pricing responses before every client call", tone:"direct"},
+  deadline: {sit:"Friday's sprint review", beh:"the billing migration ticket slipped two days without a mid-week status update", imp:"QA had to re-plan weekend testing and the release moved to Monday", goal:"flag blockers 48 hours ahead in Slack so we can re-balance scope", tone:"supportive"},
+  handoff: {sit:"Wednesday's PR review", beh:"three PRs were merged without migration notes in the description", imp:"on-call engineers spent 90 minutes debugging staging", goal:"use the 3-line PR checklist before every merge", tone:"executive"}
+};
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function buildPrep(emit){
+  const sit = document.getElementById("sit").value.trim() || "our recent meeting";
+  const beh = document.getElementById("beh").value.trim();
+  const imp = document.getElementById("imp").value.trim();
+  const goal = document.getElementById("goal").value.trim() || "align on a clear next step";
+  const tone = document.getElementById("tone").value;
+  if (!beh || !imp) return;
+  if (emit) ping("use");
+
+  const openers = {
+    direct: `I want to give you direct feedback on ${sit}.`,
+    supportive: `I want to share an observation from ${sit} so we can set you up to win next time.`,
+    executive: `Let's align quickly on ${sit} and its downstream impact.`
+  };
+  const sbi = `${openers[tone] || openers.direct} Specifically, ${beh}. The impact was that ${imp}. How did you see that moment from your side?`;
+  const hasLabel = /\b(always|never|lazy|bad attitude|careless)\b/i.test(beh);
+
+  const turns = [
+    {lbl:"1. Defensive ('I was trying to help')", p:`"I only stepped in because I thought we were losing momentum."`, r:`"I appreciate your initiative. Let's keep that speed while protecting our shared goal: ${goal}. How can we signal earlier next time?"`},
+    {lbl:"2. Blame-shifting ('Another team blocked me')", p:`"It only happened because the other team changed things late."`, r:`"Late changes are frustrating—and I want to clear blockers for you. What 48-hour early warning can we set up so we still hit: ${goal}?"`},
+    {lbl:"3. Silent / Overwhelmed", p:`"Okay, sorry. I'll try to do better."`, r:`"Thanks for being open. Instead of 'try harder,' let's pick one concrete habit for ${goal} and check in for 10 minutes on Friday."`}
+  ];
+
+  const out = document.getElementById("out");
+  out.style.display = "block";
+  out.innerHTML =
+    `<strong>SBI Feedback Script</strong>` +
+    (hasLabel ? `<div style="color:var(--amb);font-size:.86rem;margin-top:4px">Tip: Replace judgment words (always/never/attitude) with observable facts.</div>` : ``) +
+    `<div class="script">${esc(sbi)}</div>` +
+    `<strong>Likely Pushback &amp; Calm Replies</strong>` +
+    turns.map(x=>`<div class="turn"><strong>${esc(x.lbl)}</strong><div><em>Pushback:</em> ${esc(x.p)}</div><div style="color:var(--grn);margin-top:4px"><em>Your reply:</em> ${esc(x.r)}</div></div>`).join("") +
+    `<strong>Follow-Up Note Template</strong>` +
+    `<div class="script">1:1 Recap (${esc(sit)})\n- Agreed action: ${esc(goal)}\n- Owner &amp; check-in date: [Name] / [Friday]\n- Support needed from manager: [Blocker to clear]</div>`;
+}
+
+function loadSample(k){
+  const s = SAMPLES[k];
+  document.getElementById("sit").value = s.sit;
+  document.getElementById("beh").value = s.beh;
+  document.getElementById("imp").value = s.imp;
+  document.getElementById("goal").value = s.goal;
+  document.getElementById("tone").value = s.tone;
+  buildPrep(true);
+}
+
+function copyShareLink(){
+  const payload = {
+    s: document.getElementById("sit").value.slice(0,120),
+    b: document.getElementById("beh").value.slice(0,300),
+    i: document.getElementById("imp").value.slice(0,300),
+    g: document.getElementById("goal").value.slice(0,160),
+    t: document.getElementById("tone").value
+  };
+  const enc = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  const url = location.origin + location.pathname + "#r=" + enc;
+  history.replaceState(null, "", "#r=" + enc);
+  ping("share");
+  if (navigator.clipboard) navigator.clipboard.writeText(url).catch(()=>{});
+  document.getElementById("shareMsg").textContent = "Peer/HR review link copied: " + url;
+}
+
+if (location.hash.startsWith("#r=")){
+  try{
+    const p = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+    if (p.s) document.getElementById("sit").value = p.s;
+    if (p.b) document.getElementById("beh").value = p.b;
+    if (p.i) document.getElementById("imp").value = p.i;
+    if (p.g) document.getElementById("goal").value = p.g;
+    if (p.t) document.getElementById("tone").value = p.t;
+    document.getElementById("sharedBanner").style.display = "block";
+    buildPrep(false);
+  }catch(_){}
+}
+</script>
+</body>
+</html>

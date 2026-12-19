@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/manager-1on1-coach-mcp",
+  "title": "LeadNote Manager 1:1 & SBI Feedback Coach MCP",
+  "description": "Offline SBI feedback drafter, pushback role-play simulator & 30-min 1:1 agenda MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools",
+    "source": "github",
+    "subfolder": "mcp-manager-1on1-coach"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools/releases/download/manager-1on1-coach-mcp-v1.0.0/manager-1on1-coach-mcp-1.0.0.mcpb",
+      "fileSha256": "caf0363a2b6056d23f77f40c4337c0e018b4d062c433dc5e60786d72675e6b01",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

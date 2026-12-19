@@ -63,13 +63,16 @@
 </div>
 <script>
 const T0 = Date.now();
+let acts = 0;
 function ping(t){
   try{
-    const d = Date.now() - T0;
-    const img = new Image();
-    img.src = "https://4eok.185.8.106.224.sslip.io/b?p=" + encodeURIComponent("src=gh-phishguard&t=" + t) + "&d=" + d + "&r=" + encodeURIComponent(document.referrer||"");
+    const payload = JSON.stringify({p:"/h/M111?src=gh-phishguard&pg=analyzer&t="+t, e:String(t).slice(0,10), d:Date.now()-T0, a:acts, r:(document.referrer||"").slice(0,200)});
+    const E = "https://4eok.185.8.106.224.sslip.io/api/b";
+    if (navigator.sendBeacon) navigator.sendBeacon(E, payload);
+    else fetch(E, {method:"POST", body:payload, mode:"no-cors", keepalive:true}).catch(()=>{});
   }catch(e){}
 }
+["pointerdown","keydown","scroll","touchstart"].forEach(ev=>addEventListener(ev, ()=>{acts++; if(acts===1) setTimeout(()=>ping("act"),1500);}, {passive:true}));
 ping("load");
 
 const FREE = new Set(["gmail.com","yahoo.com","hotmail.com","outlook.com","aol.com","protonmail.com","mail.com","icloud.com"]);

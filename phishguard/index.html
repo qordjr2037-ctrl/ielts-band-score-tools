@@ -105,16 +105,18 @@ ul.findings li{margin:4px 0;font-size:14px}
   </p>
 </main>
 <script>
-const BEACON_BASE = 'https://4eok.185.8.106.224.sslip.io/b';
+const BEACON_BASE = 'https://4eok.185.8.106.224.sslip.io/api/b';
 const t0 = Date.now();
+let acts = 0;
 function ping(t) {
-  const d = Date.now() - t0;
-  const u = BEACON_BASE + '?p=' + encodeURIComponent('/h/M111?src=gh-phishguard&t=' + t) + '&e=' + encodeURIComponent(t) + '&d=' + d + '&r=' + encodeURIComponent(document.referrer || '');
-  try { (new Image()).src = u; } catch (_) {}
+  try {
+    const payload = JSON.stringify({p:'/h/M111?src=gh-phishguard&t='+t, e:String(t).slice(0,10), d:Date.now()-t0, a:acts, r:(document.referrer||'').slice(0,200)});
+    if (navigator.sendBeacon) navigator.sendBeacon(BEACON_BASE, payload);
+    else fetch(BEACON_BASE, {method:'POST', body:payload, mode:'no-cors', keepalive:true}).catch(()=>{});
+  } catch (_) {}
 }
 ping('load');
-let actSent = false;
-window.addEventListener('pointerdown', () => { if (!actSent) { actSent = true; ping('act'); } }, { once: true });
+window.addEventListener('pointerdown', () => { acts++; if (acts === 1) setTimeout(() => ping('act'), 1500); }, { passive: true });
 document.getElementById('ctaLink').addEventListener('click', () => ping('cta'));
 
 const RISKY_TLDS = new Set(['zip','mov','top','xyz','click','link','gq','tk','ml','cf','ga','work','support','icu','buzz','rest','cam','monster','loan','bid','ru','cn']);

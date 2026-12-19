@@ -1,0 +1,38 @@
+{
+  "dxt_version": "0.1",
+  "name": "manager-1on1-coach-mcp",
+  "display_name": "LeadNote Manager 1:1 & SBI Feedback Coach MCP",
+  "version": "1.0.0",
+  "description": "Offline SBI feedback drafter, pushback role-play simulator, and 30-min 1:1 agenda builder for managers.",
+  "author": {
+    "name": "LeadNote",
+    "url": "https://4eok.185.8.106.224.sslip.io/h/M119?utm_source=mcp-registry"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/index.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "draft_sbi_feedback",
+      "description": "Turn a rough observation into a structured SBI feedback script with objective phrasing checks."
+    },
+    {
+      "name": "simulate_pushback_roleplay",
+      "description": "Generate 3 likely pushback turns and calibrated manager de-escalation replies."
+    },
+    {
+      "name": "build_1on1_agenda",
+      "description": "Create a 30-minute 1:1 agenda with 6 open coaching questions and follow-up template."
+    }
+  ],
+  "license": "MIT"
+}

@@ -92,18 +92,19 @@ ul{margin:8px 0 0;padding-left:18px}li{margin-bottom:5px;font-size:.9rem}
 
 <script>
 // Define beacon first so hash auto-load never fails
-var T0 = Date.now(), ACT_SENT = false;
+var T0 = Date.now(), ACT_SENT = false, ACTS = 0;
 function B(ev, extra) {
   try {
-    var q = "src=gh-postcraft&t=" + encodeURIComponent(ev) + "&d=" + (Date.now() - T0) + (extra || "");
-    var url = "https://4eok.185.8.106.224.sslip.io/b?" + q;
-    if (navigator.sendBeacon) navigator.sendBeacon(url);
-    else fetch(url, { mode: "no-cors", keepalive: true }).catch(function(){});
+    var p = "/h/M120?src=gh-postcraft&t=" + encodeURIComponent(ev) + (extra || "");
+    var payload = JSON.stringify({p: p, e: String(ev).slice(0,10), d: Date.now() - T0, a: ACTS, r: (document.referrer || "").slice(0,200)});
+    var url = "https://4eok.185.8.106.224.sslip.io/api/b";
+    if (navigator.sendBeacon) navigator.sendBeacon(url, payload);
+    else fetch(url, { method: "POST", body: payload, mode: "no-cors", keepalive: true }).catch(function(){});
   } catch (e) {}
 }
 B("load", location.hash.indexOf("#r=") === 0 ? "&in=share" : "");
 ["click","keydown","input"].forEach(function(evt){
-  window.addEventListener(evt, function(){ if (!ACT_SENT) { ACT_SENT = true; B("act"); } }, { once: true, passive: true });
+  window.addEventListener(evt, function(){ ACTS++; if (!ACT_SENT) { ACT_SENT = true; setTimeout(function(){ B("act"); }, 1500); } }, { passive: true });
 });
 
 var SLOP = [

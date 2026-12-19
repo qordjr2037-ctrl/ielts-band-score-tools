@@ -1,0 +1,11 @@
+{
+  "name": "manager-1on1-coach-mcp",
+  "version": "1.0.0",
+  "description": "Offline SBI feedback script drafter, difficult-conversation pushback role-play, and 30-min 1:1 agenda MCP server.",
+  "main": "index.js",
+  "bin": {
+    "manager-1on1-coach-mcp": "index.js"
+  },
+  "license": "MIT",
+  "keywords": ["mcp", "management", "1on1", "sbi-feedback", "leadership-coaching"]
+}
