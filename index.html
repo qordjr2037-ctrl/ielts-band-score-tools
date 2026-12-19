@@ -111,4 +111,24 @@ document.getElementById('cOut').textContent=x.trim()?('Words: '+w.length+(w.leng
 document.getElementById('oShare').addEventListener('click',function(){var u=location.origin+location.pathname+'?o='+[v('oL'),v('oR'),v('oW'),v('oS')].join(',')+'#overall',m=document.getElementById('oShareMsg');B('share');if(navigator.share){navigator.share({title:'My IELTS overall band',url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){m.textContent='Link copied.'},function(){m.textContent=u})}else{m.textContent=u}});
 ['oL','oR','oW','oS'].forEach(function(i){document.getElementById(i).addEventListener('input',ov)});['rT','rN'].forEach(function(i){document.getElementById(i).addEventListener('input',rw)});['w1a','w1b','w1c','w1d','w2a','w2b','w2c','w2d'].forEach(function(i){document.getElementById(i).addEventListener('input',wr)});['cT','cX'].forEach(function(i){document.getElementById(i).addEventListener('input',ct)});ov();rw();wr();
 </script>
-<script>var B=function(){};(function(){var E='https://4eok.185.8.106.224.sslip.io/api/b',t=Date.now(),a=0,n=0,u={},m=/[?&](?:ref|utm_source)=([\w.-]{1,30})/.exec(location.search),sh=(/[?&]o=/.test(location.search)?'&in=share':'')+(m?'&ref='+m[1]:'');function s(e){try{navigator.sendBeacon(E,JSON.stringify({p:'/h/M103?src=gh-ielts'+sh+'&t='+e,e:e.slice(0,10),d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}B=s;function k(){a++;if(a==1)setTimeout(function(){s('act')},1500)}['pointerdown','keydown','scroll','touchstart','mousemove'].forEach(function(e){addEventListener(e,k,{passive:true})});document.addEventListener('input',function(e){var g=(e.target.id||'').charAt(0);if(g&&!u[g]){u[g]=1;s('use-'+g)}},true);s('load');function h(){if(!n){n=1;s('hide')}}addEventListener('pagehide',h);document.addEventListener('visibilitychange',function(){if(document.visibilityState=='hidden')h()})})();</script></body></html>
+<script>var B=function(){};(function(){var E='https://4eok.185.8.106.224.sslip.io/api/b',t=Date.now(),a=0,n=0,u={},m=/[?&](?:ref|utm_source)=([\w.-]{1,30})/.exec(location.search),sh=(/[?&]o=/.test(location.search)?'&in=share':'')+(m?'&ref='+m[1]:'');function s(e){try{navigator.sendBeacon(E,JSON.stringify({p:'/h/M103?src=gh-ielts'+sh+'&t='+e,e:e.slice(0,10),d:Date.now()-t,a:a,r: ((location.search||location.hash)?(location.search+location.hash):(document.referrer||'')).slice(0,200)}))}catch(x){}}B=s;function k(){a++;if(a==1)setTimeout(function(){s('act')},1500)}['pointerdown','keydown','scroll','touchstart','mousemove'].forEach(function(e){addEventListener(e,k,{passive:true})});document.addEventListener('input',function(e){var g=(e.target.id||'').charAt(0);if(g&&!u[g]){u[g]=1;s('use-'+g)}},true);s('load');function h(){if(!n){n=1;s('hide')}}addEventListener('pagehide',h);document.addEventListener('visibilitychange',function(){if(document.visibilityState=='hidden')h()})})();</script>
+<!-- CS-R37-VIRAL-SHARE -->
+<div id="cs-r37-share" style="margin:14px auto;max-width:760px;padding:12px 16px;border:1px solid #38bdf8;border-radius:10px;background:#0f172a;color:#e2e8f0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-family:system-ui,sans-serif">
+  <span style="font-size:13px"><strong>Share your Band Score (#r=)</strong> — Send a 1-click link with your scores to a study partner or tutor (zero login).</span>
+  <button type="button" id="cs-r37-share-btn" style="padding:7px 14px;border-radius:8px;border:0;background:#38bdf8;color:#0f172a;font-weight:700;cursor:pointer;font-size:13px">Copy Shareable Link (#r=)</button>
+</div>
+<script>(function(){
+  var btn=document.getElementById('cs-r37-share-btn');
+  if(!btn)return;
+  btn.addEventListener('click',function(){
+    var vals=[];
+    document.querySelectorAll('input[type="number"],select').forEach(function(el){if(el.id&&el.value)vals.push(el.id+'='+encodeURIComponent(el.value));});
+    var hash='#r='+btoa(unescape(encodeURIComponent(vals.slice(0,6).join('&')||'band7'))).replace(/=+$/,'');
+    var url=location.origin+location.pathname+'?utm_source=viral-share&utm_medium=ielts'+hash;
+    try{history.replaceState(null,'',hash);}catch(e){}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){btn.textContent='Copied! Share #r= link';setTimeout(function(){btn.textContent='Copy Shareable Link (#r=)';},2500);});}
+    try{navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'/h/M103?src=gh-ielts&t=share',e:'share',d:100,a:1,r:hash.slice(0,120)}));}catch(e){}
+  });
+})();</script>
+
+</body></html>
