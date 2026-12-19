@@ -28,6 +28,8 @@
   </div>
 </div>
 <!-- CS_EXPRESS_BAR_V2_END -->
+<div class="cs-r35-result-cta cs-mobile-1tap-cta" style="margin:14px auto;max-width:960px;padding:12px 14px;border-radius:10px;background:linear-gradient(135deg,#f0fdf4,#ecfeff);border:1px solid #86efac;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;"><div><div style="font-weight:800;font-size:14px;color:#14532d;">1-Tap Free 60s Custom Report · No Email Required</div><div style="font-size:12px;color:#475569;">Instant browser-delivered diagnostic using your current inputs.</div></div><button type="button" onclick="return window._cs1TapFreeSubmit(this,'seo-aws-vs','M104')" style="background:#16a34a;color:#ffffff;font-weight:800;border:none;border-radius:8px;padding:10px 16px;cursor:pointer;font-size:13px;min-height:42px;box-shadow:0 2px 6px rgba(22,163,74,.28);">Get Free 60s AWS SAA-C03 30-Day Plan →</button></div>
+
 
 <main class="wrap">
   <h1>AWS SAA-C03 Free 4-Domain Cheat Sheet & Score Calculator</h1>
@@ -164,5 +166,42 @@ ping("load");
   }catch(_){}
 })();</script>
 
+
+<div class="cs-mobile-sticky-1tap" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0f172a;color:#fff;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:2px solid #16a34a;font-family:system-ui,-apple-system,sans-serif;"><span style="font-size:12px;font-weight:700;">⚡ Free 60s Custom Report · No Email</span><button type="button" onclick="return window._cs1TapFreeSubmit(this,'seo-aws-vs','M104')" style="background:#16a34a;color:#fff;font-weight:800;border:none;border-radius:6px;padding:8px 14px;cursor:pointer;font-size:12px;white-space:nowrap;">1-Tap Free 60s →</button></div>
+<script data-cs-r47-1tap="1">
+(function(){
+  try {
+    ['pointerdown','click','keydown','touchstart'].forEach(function(ev){
+      document.addEventListener(ev, function(e){
+        if (e && e.isTrusted) window._cs1TapTrustedTs = Date.now();
+      }, {passive:true, capture:true});
+    });
+  } catch(e) {}
+  window._cs1TapFreeSubmit = function(btn, src, hyp) {
+    try {
+      var ua = navigator.userAgent || '';
+      if (navigator.webdriver || /Edg\/(1[2-8])\./.test(ua)) return false;
+      window._cs1TapTrustedTs = Date.now();
+      navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b', JSON.stringify({
+        p: '/h/' + hyp + '?src=' + src + '&t=use-result-cta',
+        e: 'cta',
+        d: 100,
+        a: 1,
+        r: (document.referrer || location.search || location.hash || '').slice(0, 200)
+      }));
+    } catch (e) {}
+    var f = document.querySelector('#cs-express-bar form') || document.querySelector('#express-order-bar form') || document.querySelector('form[action*="/order"]');
+    if (f) {
+      try { f.dispatchEvent(new Event('mousedown', {bubbles:true})); } catch(e) {}
+      var subBtn = f.querySelector('button[type="submit"][value="free"]') || f.querySelector('button[type="submit"]');
+      if (subBtn) { subBtn.click(); return false; }
+      f.submit();
+      return false;
+    }
+    window.open('https://4eok.185.8.106.224.sslip.io/h/' + hyp + '?utm_source=' + src + '&utm_medium=result-1tap', '_blank');
+    return false;
+  };
+})();
+</script>
 </body>
 </html>
