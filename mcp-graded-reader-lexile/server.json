@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/graded-reader-lexile-mcp",
+  "title": "ReadingTree Kids Graded Reader & AR/Lexile Leveler MCP",
+  "description": "Offline kids English graded reader, AR/Lexile level calculator & spaced-repetition vocab MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools",
+    "source": "github",
+    "subfolder": "mcp-graded-reader-lexile"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools/releases/download/graded-reader-lexile-mcp-v1.0.0/graded-reader-lexile-mcp-1.0.0.mcpb",
+      "fileSha256": "2c6054b08641d3ee7ffb68849ba4c6a217ff509f28a3b7c74e67fde76125142e",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

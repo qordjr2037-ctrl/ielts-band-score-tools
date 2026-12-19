@@ -1,0 +1,10 @@
+{
+  "name": "graded-reader-lexile-mcp",
+  "version": "1.0.0",
+  "description": "Offline kids English graded reader, AR/Lexile level calculator & spaced-repetition vocabulary MCP server (ReadingTree).",
+  "main": "index.js",
+  "bin": {
+    "graded-reader-lexile-mcp": "./index.js"
+  },
+  "license": "MIT"
+}

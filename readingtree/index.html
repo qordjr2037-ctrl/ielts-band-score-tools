@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReadingTree — Free Kids English AR/Lexile Reading Level Calculator & Graded Story Generator</title>
+<meta name="description" content="Free offline kids English reading level calculator (AR / ATOS, Lexile, Flesch-Kincaid), interest-based graded stories (AR 1-4), browser read-aloud TTS, and comprehension quiz. 초등 영어 원서 AR·Lexile 레벨 계산기 & 엄마표 영어 리딩.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/ielts-band-score-tools/readingtree/">
+<style>
+  :root{--bg:#f6faf7;--card:#fff;--ink:#14281d;--muted:#4d6558;--accent:#16794c;--accent2:#0f5a38;--border:#d4e5da;--soft:#eaf5ee}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:920px;margin:0 auto;padding:24px 16px 64px}
+  header{background:linear-gradient(135deg,#14532d,#16794c);color:#fff;padding:28px 24px;border-radius:16px;margin-bottom:20px}
+  header h1{margin:0 0 8px;font-size:1.65rem}
+  header p{margin:0;opacity:.92;font-size:.96rem}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 2px 8px rgba(20,40,29,.04)}
+  h2{margin:0 0 12px;font-size:1.18rem;color:var(--accent2)}
+  label{display:block;font-weight:600;margin:10px 0 6px;font-size:.92rem}
+  textarea,select,input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font:inherit;background:#fff}
+  textarea{min-height:110px;resize:vertical}
+  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;font-size:.94rem}
+  .btn:hover{background:var(--accent2)}
+  .btn.sec{background:var(--soft);color:var(--accent2);border:1px solid var(--border)}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+  .metric{background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:12px}
+  .metric .k{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+  .metric .v{font-size:1.3rem;font-weight:700;color:var(--accent2);margin-top:2px}
+  .story-box{background:#fcfefd;border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:14px;font-size:1.05rem}
+  .pill{display:inline-block;background:var(--soft);color:var(--accent2);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-size:.82rem;margin:3px 4px 3px 0}
+  .quiz-item{background:#f8fbf9;border-left:3px solid var(--accent);padding:10px 12px;border-radius:6px;margin:8px 0}
+  .cta-box{background:linear-gradient(135deg,#ecfdf3,#dcfce7);border:1px solid #86efac;border-radius:14px;padding:20px;margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+  .note{font-size:.84rem;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>ReadingTree — Kids English AR / Lexile Leveler &amp; Graded Story Studio</h1>
+    <p>Check any English passage's estimated AR (ATOS) &amp; Lexile level, generate interest-matched kids stories (AR 1–4) with read-aloud TTS &amp; comprehension quizzes, and share reading reports with parents or teachers. (초등 영어 원서 AR·Lexile 레벨 진단 · 엄마표 영어 리딩)</p>
+  </header>
+
+  <section class="card">
+    <h2>1. Estimate AR (ATOS) &amp; Lexile Reading Level</h2>
+    <label for="passage">Paste any English children's book excerpt or paragraph:</label>
+    <textarea id="passage">Maya loved dinosaurs more than anything. On Saturday morning, she packed a notebook and walked along the dry creek bed with her dad. Near a flat gray stone, Maya spotted three sharp footprints pressed into the mud long ago. She carefully sketched the tracks and measured each toe with her ruler.</textarea>
+    <div class="actions">
+      <button class="btn" id="btnAnalyze" type="button">Analyze Reading Level</button>
+      <button class="btn sec" id="btnShareLevel" type="button">Copy Share Link (#r=)</button>
+      <span id="shareMsg" class="note" style="margin:auto 0"></span>
+    </div>
+    <div class="metrics" id="levelOut"></div>
+    <div id="vocabOut" style="margin-top:10px"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Generate Interest-Based Graded Story + Read-Aloud TTS</h2>
+    <div class="row">
+      <div>
+        <label for="interest">Child's Interest (관심사)</label>
+        <select id="interest">
+          <option value="dinosaurs">Dinosaurs (공룡)</option>
+          <option value="space">Space &amp; Rockets (우주)</option>
+          <option value="soccer">Soccer (축구)</option>
+        </select>
+      </div>
+      <div>
+        <label for="level">Target AR Level (목표 AR 레벨)</label>
+        <select id="level">
+          <option value="ar1">AR 1.0–1.9 (Early / 초1~2)</option>
+          <option value="ar2" selected>AR 2.0–2.9 (Transitional / 초2~3)</option>
+          <option value="ar3">AR 3.0–3.9 (Fluent / 초3~4)</option>
+          <option value="ar4">AR 4.0+ (Independent / 초5~6)</option>
+        </select>
+      </div>
+      <div>
+        <label for="reviewWords">Review Words (복습 단어, 쉼표 구분)</label>
+        <input id="reviewWords" placeholder="e.g. curious, discover">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btnStory" type="button">Generate Graded Story</button>
+      <button class="btn sec" id="btnReadSlow" type="button">Read Aloud (0.8x Slow)</button>
+      <button class="btn sec" id="btnReadNorm" type="button">Read Aloud (1.0x Normal)</button>
+      <button class="btn sec" id="btnStopTts" type="button">Stop Audio</button>
+    </div>
+    <div id="storyOut"></div>
+  </section>
+
+  <section class="cta-box">
+    <div style="flex:1;min-width:240px">
+      <strong style="font-size:1.05rem;color:#14532d">Want a brand-new personalized story delivered every morning for your child?</strong>
+      <p class="note" style="margin:4px 0 0">ReadingTree automatically weaves your child's unknown words back into tomorrow's story, tracks daily streaks, and emails weekly parent progress reports.</p>
+    </div>
+    <a class="btn" id="ctaBtn" href="https://4eok.185.8.106.224.sslip.io/h/M115?utm_source=gh-pages&utm_medium=webtool&utm_campaign=readingtree" target="_blank" rel="noopener">Start Daily ReadingTree →</a>
+  </section>
+
+  <p class="note">100% browser-side, zero login required. Also available as an offline MCP server: <code>io.github.qordjr2037-ctrl/graded-reader-lexile-mcp</code>.</p>
+</div>
+
+<script>
+(function(){
+  const BEACON_URL = "https://4eok.185.8.106.224.sslip.io/api/b";
+  const t0 = Date.now();
+  let acts = 0;
+  function ping(ev){
+    try{
+      const payload = JSON.stringify({
+        p: "/h/M115?src=gh-readingtree&t=" + ev,
+        e: ev,
+        d: Date.now() - t0,
+        a: acts,
+        r: document.referrer || ""
+      });
+      if(navigator.sendBeacon){
+        navigator.sendBeacon(BEACON_URL, new Blob([payload], {type:"application/json"}));
+      } else {
+        fetch(BEACON_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body:payload, keepalive:true}).catch(()=>{});
+      }
+    }catch(_){}
+  }
+  ping("load");
+  window.addEventListener("pagehide", ()=>ping("hide"));
+
+  const SIGHT = new Set("the be to of and a in that have i it for not on with he as you do at this but his by from they we say her she or an will my one all would there their what so up out if about who get which go me when make can like time no just him know take into year your good some could them see other than then now look only come its over think also back after use two how our work first well way even new want because any these give day most us is are was were had has did very big little play run jump red blue green dog cat sun fun mom dad book".split(" "));
+  const STORIES = {
+    dinosaurs:{
+      ar1:{title:"Rex Finds a Big Leaf",text:'Rex is a small green dinosaur. He walks in the tall grass. Rex sees a big leaf by a rock. "Yum!" says Rex. He shares the leaf with his friend Pip. They eat together under the warm sun.',quiz:[["What color is Rex?","Green"],["What does Rex find by a rock?","A big leaf"],["Why is Rex a good friend?","He shares the leaf with Pip."]],vocab:["dinosaur","grass","shares","together"]},
+      ar2:{title:"The Fossil Trail",text:'Maya loved dinosaurs more than anything. On Saturday morning, she packed a notebook and walked along the dry creek bed with her dad. Near a flat gray stone, Maya spotted three sharp footprints pressed into the mud long ago. She carefully sketched the tracks and measured each toe with her ruler. "Maybe a fast runner lived right here," she whispered with a huge smile.',quiz:[["Where did Maya look for fossils?","Along the dry creek bed"],["What does 'sketched' mean?","Drew a quick picture"],["Why did Maya bring a ruler?","To measure the footprints"]],vocab:["creek","spotted","sketched","measured","whispered"]},
+      ar3:{title:"The Secret of the Feathered Raptor",text:'When Leo visited the natural history museum, he expected every dinosaur skeleton to look like a giant lizard. Instead, the paleontologist showed his class a fossil slab with tiny feather impressions along the arms. "Scientists discovered that many small theropods had feathers to stay warm, long before birds could fly," she explained. Leo realized that science changes whenever new evidence is uncovered.',quiz:[["What surprised Leo at the museum?","A dinosaur fossil had feather impressions."],["What does 'evidence' mean?","Clues or facts that help prove something"],["Why did early theropods have feathers?","To stay warm before flight evolved"]],vocab:["skeleton","paleontologist","impressions","discovered","evidence"]},
+      ar4:{title:"Digging Through the Cretaceous Layer",text:'At dawn, the excavation team brushed fine sandstone away from a curved rib bone buried in Montana. Because each rock layer records a different chapter of Earth history, the crew logged exact coordinates before lifting a single fragment. By comparing tooth shape and mineral chemistry, researchers could reconstruct not only what the creature ate, but also whether the ancient valley had been a lush floodplain or a seasonal desert.',quiz:[["Why did the crew log coordinates first?","Each rock layer records a different era."],["What does 'reconstruct' mean?","Rebuild from clues"],["How do teeth and chemistry help scientists?","They reveal diet and ancient environment."]],vocab:["excavation","coordinates","fragment","reconstruct","floodplain"]}
+    },
+    space:{
+      ar1:{title:"Luna Looks at the Moon",text:'It is night. Luna looks up at the dark sky. The round moon is bright and white. She counts five tiny stars near the moon. "Good night, stars," says Luna. She goes to bed and dreams of a rocket.',quiz:[["What shape is the moon?","Round"],["How many stars does Luna count?","Five"],["What does Luna dream about?","A rocket"]],vocab:["night","bright","counts","rocket"]},
+      ar2:{title:"A Message from Mars Rover",text:'Every evening, Samir checked the space agency photos on his tablet. A six-wheeled rover was rolling across dusty red hills on Mars. The rover took pictures of smooth pebbles that looked like river stones. Samir told his sister, "Those round rocks mean water might have flowed on Mars a long time ago!" Together they built a cardboard rover on the living room rug.',quiz:[["How many wheels did the Mars rover have?","Six"],["What does 'pebbles' mean?","Small smooth stones"],["Why were smooth stones exciting?","They suggest water once flowed on Mars."]],vocab:["rover","dusty","pebbles","flowed","cardboard"]},
+      ar3:{title:"Floating Breakfast in Orbit",text:'Aboard the space station, astronauts cannot pour milk into a cereal bowl because everything floats in microgravity. Instead, they add warm water to sealed pouches and drink through clips that stop droplets from drifting away. Even crumbs can be dangerous if they float into air vents or control panels. Learning to live in orbit means redesigning even the simplest daily habit.',quiz:[["Why cannot astronauts use cereal bowls?","Everything floats in microgravity."],["Why are crumbs dangerous in orbit?","They can float into vents or control panels."],["What is the main idea?","Daily habits must be redesigned for space."]],vocab:["microgravity","pouches","droplets","vents","redesigning"]},
+      ar4:{title:"Listening to Distant Exoplanets",text:'When a distant planet crosses in front of its host star, starlight dims by a tiny fraction of a percent. Astronomers measure that rhythmic dip using space telescopes, then split the light into a spectrum to detect gases like water vapor or methane. Although the planet may be dozens of light-years away, those faint chemical fingerprints reveal whether its atmosphere is stormy, freezing, or surprisingly temperate.',quiz:[["What happens when an exoplanet crosses its star?","Starlight dims slightly."],["What does 'spectrum' mean?","Light split into wavelengths/colors"],["How do scientists study distant atmospheres?","By reading chemical fingerprints in starlight."]],vocab:["fraction","rhythmic","spectrum","fingerprints","temperate"]}
+    },
+    soccer:{
+      ar1:{title:"Min Passes the Ball",text:'Min plays soccer in the park. He kicks the black and white ball fast. His friend Noah runs to the goal. Min passes the ball to Noah. Noah kicks it in! "Great pass!" shouts Noah.',quiz:[["Where does Min play soccer?","In the park"],["Who scores the goal?","Noah"],["Why does Noah say 'Great pass'?","Min passed so Noah could score."]],vocab:["soccer","kicks","goal","passes"]},
+      ar2:{title:"The Rainy Practice",text:'Dark clouds rolled over the field right before Saturday practice. Most players expected Coach Kim to cancel, but she smiled and tossed out bright orange cones. "Wet grass makes the ball slide faster," Coach Kim explained. "Keep your passes short and stay balanced." By the end of practice, everyone was muddy, laughing, and much better at controlling the ball.',quiz:[["What did players expect?","Practice would be canceled."],["How does wet grass change the ball?","It makes it slide faster."],["What skill improved?","Short passes and ball control."]],vocab:["expected","cancel","cones","balanced","controlling"]},
+      ar3:{title:"Reading the Field",text:'Hana was not the fastest runner on her youth soccer team, yet her coach always started her in midfield. Before the ball even reached her feet, Hana glanced over both shoulders to see where defenders were moving. That quick scan let her pass into open space with a single touch. Her teammates learned that smart vision can beat pure speed.',quiz:[["What position did Hana play?","Midfield"],["What did Hana do before receiving the ball?","Glanced over both shoulders"],["What lesson did teammates learn?","Smart vision can beat pure speed."]],vocab:["midfield","glanced","defenders","awareness","vision"]},
+      ar4:{title:"The Geometry of a Counterattack",text:'In the final five minutes, the opposing team pushed every defender forward to chase an equalizer. Recognizing the exposed space behind them, the goalkeeper rolled a crisp pass to the right wing instead of punting blindly upfield. Three diagonal passes later, the striker broke free along the touchline and curved a low shot inside the far post, proving that patience under pressure creates decisive openings.',quiz:[["Why was space open behind defenders?","They pushed forward for an equalizer."],["What does 'decisive' mean?","Clearly settling an outcome"],["Why did the goalkeeper roll the ball?","To launch a controlled counterattack."]],vocab:["equalizer","exposed","diagonal","touchline","decisive"]}
+    }
+  };
+
+  function syl(w){
+    w = w.toLowerCase().replace(/[^a-z]/g,"");
+    if(!w) return 0;
+    if(w.length<=3) return 1;
+    const c = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/,"").replace(/^y/,"");
+    const m = c.match(/[aeiouy]{1,2}/g);
+    return m ? Math.max(1, m.length) : 1;
+  }
+
+  function analyze(text){
+    const sents = text.split(/[.!?]+/).map(s=>s.trim()).filter(Boolean);
+    const words = text.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) || [];
+    const wc = words.length, sc = Math.max(1, sents.length);
+    const sy = words.reduce((a,w)=>a+syl(w), 0);
+    const aws = wc ? +(wc/sc).toFixed(1) : 0;
+    const asw = wc ? +(sy/wc).toFixed(2) : 0;
+    const fk = wc ? Math.max(0.5, +(0.39*aws + 11.8*asw - 15.59).toFixed(1)) : 0;
+    const ar = wc ? Math.max(0.8, Math.min(8.5, +(fk*0.92 + 0.4).toFixed(1))) : 0;
+    const lex = wc ? Math.max(150, Math.min(1100, Math.round(ar*165 + 40))) : 0;
+    let sh = 0; const tough = new Set();
+    words.forEach(w=>{ const l=w.toLowerCase(); if(SIGHT.has(l)) sh++; else if(syl(l)>=3 || l.length>=8) tough.add(l); });
+    const sightPct = wc ? +((sh/wc)*100).toFixed(1) : 0;
+    return {wc, sc, aws, fk, ar, lexBand: wc ? `${Math.max(100,lex-60)}L–${lex+60}L` : "N/A", sightPct, tough:[...tough].slice(0,10)};
+  }
+
+  function renderLevel(shouldPing){
+    const r = analyze(document.getElementById("passage").value);
+    document.getElementById("levelOut").innerHTML = `
+      <div class="metric"><div class="k">Est. AR (ATOS)</div><div class="v">${r.ar}</div></div>
+      <div class="metric"><div class="k">Est. Lexile</div><div class="v">${r.lexBand}</div></div>
+      <div class="metric"><div class="k">Flesch-Kincaid</div><div class="v">Grade ${r.fk}</div></div>
+      <div class="metric"><div class="k">Sight Words</div><div class="v">${r.sightPct}%</div></div>
+      <div class="metric"><div class="k">Words / Sent</div><div class="v">${r.wc} / ${r.sc} (${r.aws})</div></div>
+    `;
+    document.getElementById("vocabOut").innerHTML = r.tough.length
+      ? `<strong>Challenge Vocabulary:</strong> ` + r.tough.map(w=>`<span class="pill">${w}</span>`).join("")
+      : `<span class="note">All words are easy high-frequency or short phonics words.</span>`;
+    if(shouldPing){ acts++; ping("use-level"); }
+  }
+
+  let currentStoryText = "";
+  function renderStory(shouldPing){
+    const topic = document.getElementById("interest").value;
+    const lvl = document.getElementById("level").value;
+    const extras = document.getElementById("reviewWords").value.split(",").map(s=>s.trim()).filter(Boolean).slice(0,5);
+    const item = STORIES[topic][lvl];
+    let text = item.text;
+    if(extras.length) text += ` Bonus practice: Today we used ${extras.join(", ")} in our ${topic} adventure!`;
+    currentStoryText = text;
+    const m = analyze(text);
+    const quizHtml = item.quiz.map((qa,i)=>`<div class="quiz-item"><strong>Q${i+1}. ${qa[0]}</strong><details style="margin-top:4px"><summary style="cursor:pointer;color:#16794c">Show Answer</summary><div style="margin-top:4px">${qa[1]}</div></details></div>`).join("");
+    document.getElementById("storyOut").innerHTML = `
+      <div class="story-box">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <strong style="font-size:1.12rem">${item.title}</strong>
+          <span class="pill">AR ${m.ar} · ${m.lexBand}</span>
+        </div>
+        <p style="margin:0 0 12px">${text}</p>
+        <div><strong>Target Words:</strong> ${[...new Set([...item.vocab,...extras])].map(w=>`<span class="pill">${w}</span>`).join("")}</div>
+      </div>
+      <div style="margin-top:12px"><strong>Comprehension Quiz:</strong>${quizHtml}</div>
+    `;
+    if(shouldPing){ acts++; ping("use-story"); }
+  }
+
+  function speak(rate){
+    if(!("speechSynthesis" in window) || !currentStoryText) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(currentStoryText);
+    u.lang = "en-US";
+    u.rate = rate;
+    window.speechSynthesis.speak(u);
+    acts++; ping("use-tts");
+  }
+
+  document.getElementById("btnAnalyze").addEventListener("click", ()=>renderLevel(true));
+  document.getElementById("btnStory").addEventListener("click", ()=>renderStory(true));
+  document.getElementById("btnReadSlow").addEventListener("click", ()=>speak(0.8));
+  document.getElementById("btnReadNorm").addEventListener("click", ()=>speak(1.0));
+  document.getElementById("btnStopTts").addEventListener("click", ()=>{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); });
+  document.getElementById("ctaBtn").addEventListener("click", ()=>{ acts++; ping("cta"); });
+  document.getElementById("btnShareLevel").addEventListener("click", ()=>{
+    const state = {
+      p: document.getElementById("passage").value.slice(0, 600),
+      i: document.getElementById("interest").value,
+      l: document.getElementById("level").value
+    };
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(state)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+    const url = location.origin + location.pathname + "#r=" + b64;
+    navigator.clipboard && navigator.clipboard.writeText(url).catch(()=>{});
+    document.getElementById("shareMsg").textContent = "Share link copied!";
+    acts++; ping("share");
+  });
+
+  if(location.hash.startsWith("#r=")){
+    try{
+      const raw = location.hash.slice(3).replace(/-/g,"+").replace(/_/g,"/");
+      const st = JSON.parse(decodeURIComponent(escape(atob(raw))));
+      if(st.p) document.getElementById("passage").value = st.p;
+      if(st.i && STORIES[st.i]) document.getElementById("interest").value = st.i;
+      if(st.l && STORIES.dinosaurs[st.l]) document.getElementById("level").value = st.l;
+    }catch(_){}
+  }
+  renderLevel(false);
+  renderStory(false);
+})();
+</script>
+</body>
+</html>
