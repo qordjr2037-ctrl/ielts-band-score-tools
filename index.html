@@ -16,8 +16,8 @@
       <input type="hidden" name="consent" value="on">
       <input type="hidden" name="website" value="">
       <input type="hidden" name="utm_source" value="gh-ielts">
-      <input type="email" name="email" placeholder="Email (optional, for copy)" style="padding:6px 9px;border-radius:6px;border:1px solid #93c5fd;font-size:12px;min-width:170px;color:#0f172a;">
-      <button type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff;font-weight:800;border:none;border-radius:6px;padding:7px 13px;cursor:pointer;font-size:12px;box-shadow:0 1px 3px rgba(0,0,0,0.25);">Free 60s Report (1-Click)</button>
+      <button type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff;font-weight:800;border:none;border-radius:6px;padding:7px 13px;cursor:pointer;font-size:12px;box-shadow:0 1px 3px rgba(0,0,0,0.25);">Free 60s Report (1-Click) (No Email · No Card)</button>
+      <details class="cs-email-fold" style="display:inline-block;font-size:11px;color:#475569;margin-left:4px;"><summary style="cursor:pointer;text-decoration:underline;user-select:none;padding:3px 4px;">+ Email copy (optional)</summary><div style="margin-top:4px;"><input type="email" name="email" placeholder="Email (optional, for copy)" style="padding:6px 9px;border-radius:6px;border:1px solid #93c5fd;font-size:12px;min-width:170px;color:#0f172a;"></div></details>
       <button type="submit" name="plan" value="pro" style="background:#38bdf8;color:#0f172a;font-weight:800;border:none;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:12px;">Full Pro ($14.99 →)</button>
       <a href="https://4eok.185.8.106.224.sslip.io/h/M103?utm_source=gh-ielts" target="_blank" rel="noopener" onclick="try{navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'/h/M103?src=gh-ielts&t=cta',e:'cta',d:100,a:1,r:location.href.slice(0,120)}))}catch(e){}" style="color:#bae6fd;font-size:11px;text-decoration:underline;margin-left:2px;">Details</a>
     </form>
@@ -35,7 +35,9 @@
 <label>Reading<input id="oR" type="number" min="0" max="9" step="0.5" value="6.5"></label>
 <label>Writing<input id="oW" type="number" min="0" max="9" step="0.5" value="6"></label>
 <label>Speaking<input id="oS" type="number" min="0" max="9" step="0.5" value="6.5"></label></div>
-<div class="out" id="oOut"></div><p><button type="button" id="oShare" style="padding:.5rem 1rem;border:0;border-radius:6px;background:#1f4fd1;color:#fff;font:inherit;cursor:pointer">Copy a link to this result</button> <a href="https://4eok.185.8.106.224.sslip.io/h/M103?src=gh-ielts&amp;utm_source=gh-ielts&amp;utm_medium=result-cta" onclick="B('cta')" style="display:inline-block;padding:.5rem 1rem;border-radius:6px;background:#0f766e;color:#fff;text-decoration:none;font-weight:600;margin-left:.4rem">Get Band 7.0+ Essay Feedback (1st Essay Free) &rarr;</a> <span class="note" id="oShareMsg"></span></p></div>
+<div class="out" id="oOut"></div>
+<div class="cs-r35-result-cta cs-mobile-1tap-cta" style="margin:12px 0;padding:12px 14px;border-radius:10px;background:linear-gradient(135deg,#f0fdf4,#ecfeff);border:1px solid #86efac;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;"><div style="font-size:13px;color:#0f172a;line-height:1.4;"><strong>1-Tap Full 60s Free Report</strong> <span style="color:#15803d;font-weight:700;">· No Email · No Card</span><div style="font-size:12px;color:#475569;">Instant browser-delivered diagnostic using your current inputs.</div></div><button type="button" onclick="return window._cs1TapFreeSubmit(this,'gh-ielts','M103')" style="background:#16a34a;color:#ffffff;font-weight:800;border:none;border-radius:8px;padding:10px 16px;cursor:pointer;font-size:13px;min-height:42px;box-shadow:0 2px 6px rgba(22,163,74,.28);">Get Full 60s IELTS Band 7+ Action Report →</button></div>
+<p><button type="button" id="oShare" style="padding:.5rem 1rem;border:0;border-radius:6px;background:#1f4fd1;color:#fff;font:inherit;cursor:pointer">Copy a link to this result</button> <a href="https://4eok.185.8.106.224.sslip.io/h/M103?src=gh-ielts&amp;utm_source=gh-ielts&amp;utm_medium=result-cta" onclick="B('cta')" style="display:inline-block;padding:.5rem 1rem;border-radius:6px;background:#0f766e;color:#fff;text-decoration:none;font-weight:600;margin-left:.4rem">Get Band 7.0+ Essay Feedback (1st Essay Free) &rarr;</a> <span class="note" id="oShareMsg"></span></p></div>
 <p>The overall band is the average of the four section bands, rounded to the nearest whole or half band. The part people get wrong is the tie-break. IELTS publishes it directly: if the average ends in .25 it is rounded up to the next half band, and if it ends in .75 it is rounded up to the next whole band. Anything below those points rounds down. In practice that means:</p>
 <table><tr><th>Average ends in</th><th>Rounded to</th><th>Example average</th><th>Overall</th></tr>
 <tr><td>.0 or .125</td><td>whole band below</td><td>6.125 (6.5, 6.5, 5.5, 6.0)</td><td>6.0</td></tr>
@@ -339,4 +341,29 @@ body{padding-bottom:74px!important}
   }catch(_){}
 })();</script>
 
+<script data-cs-r44-1tap="1">
+(function(){
+  if (window._cs1TapFreeSubmit) return;
+  window._cs1TapFreeSubmit = function(btn, src, hyp) {
+    try {
+      var ua = navigator.userAgent || '';
+      if (/Edg\/(1[2-8])\./.test(ua)) return false;
+      navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b', JSON.stringify({
+        p: '/h/' + hyp + '?src=' + src + '&t=use-result-cta',
+        r: document.referrer || location.search || location.hash || ''
+      }));
+    } catch (e) {}
+    var f = document.querySelector('#cs-express-bar form') || document.querySelector('form[action*="/order"]');
+    if (f) {
+      try { f.dispatchEvent(new Event('mousedown', {bubbles:true})); } catch(e) {}
+      var subBtn = f.querySelector('button[type="submit"][value="free"]') || f.querySelector('button[type="submit"]');
+      if (subBtn) { subBtn.click(); return false; }
+      f.submit();
+      return false;
+    }
+    window.open('https://4eok.185.8.106.224.sslip.io/h/' + hyp + '?utm_source=' + src + '&utm_medium=result-1tap', '_blank');
+    return false;
+  };
+})();
+</script>
 </body></html>
