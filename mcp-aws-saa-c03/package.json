@@ -1,0 +1,26 @@
+{
+  "name": "aws-saa-c03-prep-mcp",
+  "version": "0.1.0",
+  "description": "Offline AWS Solutions Architect Associate (SAA-C03) score calculator, 4-domain weakness diagnoser, architecture pattern matcher, and study schedule builder MCP server.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "aws-saa-c03-prep-mcp": "./bin/aws-saa-c03-prep-mcp.js"
+  },
+  "keywords": [
+    "mcp",
+    "aws",
+    "aws-saa",
+    "saa-c03",
+    "aws-certification",
+    "solutions-architect",
+    "exam-prep",
+    "claude-desktop"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools.git",
+    "directory": "mcp-aws-saa-c03"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/M104?utm_source=mcp-registry&utm_medium=package"
+}

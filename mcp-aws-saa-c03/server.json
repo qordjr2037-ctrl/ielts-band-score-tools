@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/aws-saa-c03-prep-mcp",
+  "title": "AWS SAA-C03 Exam Prep & Score Calculator MCP",
+  "description": "Offline AWS Solutions Architect Associate (SAA-C03) 4-domain score calculator, scenario diagnoser & study planner.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools",
+    "source": "github",
+    "subfolder": "mcp-aws-saa-c03"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools/releases/download/aws-saa-mcp-v0.1.0/aws-saa-c03-prep-mcp-0.1.0.mcpb",
+      "fileSha256": "71a644d89e73c2f22913e71ae9eaab9ee7adb9234979cadbf7b24c81ddd9978c",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

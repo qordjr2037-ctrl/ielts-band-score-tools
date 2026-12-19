@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "aws-saa-c03-prep-mcp",
+  "display_name": "AWS SAA-C03 Exam Prep & Score Calculator MCP",
+  "version": "0.1.0",
+  "description": "Calculate official 4-domain AWS SAA-C03 scaled scores (100-1000, pass 720), diagnose architecture exam scenarios & traps, and generate personalized SAA-C03 study schedules offline.",
+  "author": {
+    "name": "CertPilot by DeskWorks AI",
+    "url": "https://4eok.185.8.106.224.sslip.io/h/M104?utm_source=mcp-registry&utm_medium=manifest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools"
+  },
+  "homepage": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools/tree/main/mcp-aws-saa-c03",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/aws-saa-c03-prep-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/aws-saa-c03-prep-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "score_aws_saa_practice",
+      "description": "Calculate AWS SAA-C03 scaled score (100-1000, pass 720) across the 4 official blueprint domains (30/26/24/20%) and identify highest-ROI weak domains."
+    },
+    {
+      "name": "diagnose_aws_saa_scenario",
+      "description": "Match an AWS SAA-C03 architecture requirement or exam scenario to canonical AWS services, Well-Architected best practices, and common exam distractor traps."
+    },
+    {
+      "name": "build_aws_saa_study_schedule",
+      "description": "Generate a weighted day-by-day AWS SAA-C03 study and mock-exam schedule based on days until exam, daily hours, and current domain accuracy."
+    }
+  ]
+}
