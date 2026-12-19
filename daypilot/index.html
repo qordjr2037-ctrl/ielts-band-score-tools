@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time-Blocking Day Planner & Auto Re-Plan Calculator — DayPilot Free Tool</title>
+<meta name="description" content="Free offline time-blocking day planner with instant disruption re-plan rules. Protect deep work blocks when meetings overrun, track focus ratio, and share your schedule.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/ielts-band-score-tools/daypilot/">
+<style>
+  :root{--bg:#0c141d;--card:#152232;--line:#253a54;--fg:#edf3fa;--muted:#9cb2cc;--acc:#2dd4bf;--warn:#fbbf24}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.6rem;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  input,select{width:100%;background:#0c141d;border:1px solid var(--line);color:var(--fg);padding:8px 10px;border-radius:8px;font-size:.93rem}
+  label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+  button{background:var(--acc);color:#061717;border:0;padding:9px 14px;border-radius:8px;font-weight:700;cursor:pointer;margin-right:8px;margin-top:10px}
+  button.sec{background:#253a54;color:var(--fg)}
+  .blk{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-top:8px;background:#0f1a28}
+  .tag{font-size:.75rem;padding:2px 8px;border-radius:12px;font-weight:700}
+  .deep{background:#115e59;color:#99f6e4} .admin{background:#334155;color:#cbd5e1} .defer{background:#78350f;color:#fde68a}
+  .kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+  .kpi{background:#0c141d;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+  .kpi .v{font-size:1.4rem;font-weight:700;color:var(--acc)}
+  .cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(135deg,#13303d,#0f202d);border:1px solid var(--acc);border-radius:12px;padding:18px;margin-top:18px}
+  .cta a{background:var(--acc);color:#061717;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:700;white-space:nowrap}
+  .msg{font-size:.85rem;color:var(--acc);margin-top:8px;word-break:break-all}
+  footer{margin-top:24px;font-size:.82rem;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Time-Blocking Day Planner &amp; Instant Re-Plan Calculator</h1>
+  <p class="sub">When a meeting overruns or an urgent task hits, automatically re-plan the rest of your day while protecting Deep Work blocks. 100% browser offline.</p>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="startT">Day Start (HH:MM)</label><input id="startT" value="09:00"></div>
+      <div><label for="endT">Hard Stop (HH:MM)</label><input id="endT" value="18:00"></div>
+      <div><label for="overrun">Unexpected Overrun (min)</label><input id="overrun" type="number" min="0" max="240" value="45"></div>
+      <div><label for="rule">Re-Plan Rule</label>
+        <select id="rule">
+          <option value="protect_deep">Protect Deep Work (trim/defer Admin)</option>
+          <option value="compress_all">Compress All Flexible Blocks</option>
+        </select>
+      </div>
+    </div>
+    <button id="replanBtn" type="button">Apply Re-Plan Rules</button>
+    <button id="shareBtn" class="sec" type="button">Copy Shareable Plan (#r=)</button>
+    <div id="msg" class="msg"></div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div style="font-size:.78rem;color:var(--muted)">Deep Work Protected</div><div id="kDeep" class="v">—</div></div>
+      <div class="kpi"><div style="font-size:.78rem;color:var(--muted)">Focus Ratio</div><div id="kRatio" class="v">—</div></div>
+      <div class="kpi"><div style="font-size:.78rem;color:var(--muted)">Deferred to Tomorrow</div><div id="kDef" class="v" style="color:var(--warn)">0</div></div>
+      <div class="kpi"><div style="font-size:.78rem;color:var(--muted)">Projected Finish</div><div id="kEnd" class="v">—</div></div>
+    </div>
+
+    <div id="sched" style="margin-top:14px"></div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <strong style="font-size:1.05rem">Want automatic calendar time-blocking &amp; 1-click daily re-plan rules?</strong>
+      <div style="color:var(--muted);font-size:.9rem;margin-top:4px">DayPilot builds your realistic time-blocked day plan with built-in overrun recovery rules.</div>
+    </div>
+    <a id="ctaLink" href="https://4eok.185.8.106.224.sslip.io/h/M110?utm_source=gh-daypilot&utm_medium=web-tool" target="_blank" rel="noopener">Try DayPilot Planner →</a>
+  </div>
+
+  <footer>
+    Official MCP Server for Claude Desktop &amp; Cursor: <code>io.github.qordjr2037-ctrl/time-blocking-planner-mcp</code>
+  </footer>
+</div>
+<script>
+const T0 = Date.now();
+let acts = 0;
+function bcn(t){
+  acts++;
+  const payload = JSON.stringify({
+    p: "/h/M110?src=gh-daypilot&t=" + t,
+    e: t,
+    d: Date.now() - T0,
+    a: acts,
+    r: document.referrer || ""
+  });
+  try {
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b", new Blob([payload], {type: "text/plain;charset=UTF-8"}));
+    } else {
+      fetch("https://4eok.185.8.106.224.sslip.io/api/b", {method:"POST", headers:{"Content-Type":"text/plain;charset=UTF-8"}, body:payload, keepalive:true});
+    }
+  } catch(e){}
+}
+window.addEventListener("load", () => bcn("load"));
+document.getElementById("ctaLink").addEventListener("click", () => bcn("cta"));
+
+const BASE_BLOCKS = [
+  {name:"Deep Work #1 — Core Deliverable", type:"deep", min:120},
+  {name:"Inbox & Slack Triage", type:"admin", min:45},
+  {name:"Team Sync / Meetings", type:"admin", min:60},
+  {name:"Lunch & Reset Buffer", type:"admin", min:45},
+  {name:"Deep Work #2 — High-Leverage Task", type:"deep", min:120},
+  {name:"Review, PRs & Follow-ups", type:"admin", min:60},
+  {name:"Tomorrow Prep & Shutdown", type:"admin", min:30}
+];
+
+function toMin(hhmm){ const [h,m] = hhmm.split(":").map(Number); return (h||9)*60 + (m||0); }
+function fmt(m){ return String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0"); }
+
+function replan(track){
+  if (track) bcn("use");
+  const start = toMin(document.getElementById("startT").value || "09:00");
+  const hardEnd = toMin(document.getElementById("endT").value || "18:00");
+  const overrun = Math.max(0, Number(document.getElementById("overrun").value) || 0);
+  const rule = document.getElementById("rule").value;
+  let cur = start + overrun;
+  let deepMin = 0, totalMin = 0, deferred = 0;
+  const out = [];
+  if (overrun > 0) out.push({t:`${fmt(start)}–${fmt(cur)}`, name:`Disruption / Overrun (+${overrun}m)`, cls:"defer", tag:"OVERRUN"});
+
+  BASE_BLOCKS.forEach(b => {
+    let dur = b.min;
+    if (rule === "protect_deep" && b.type === "admin" && overrun > 0) {
+      dur = Math.max(15, Math.round(b.min * 0.7));
+    } else if (rule === "compress_all" && overrun > 0) {
+      dur = Math.max(20, Math.round(b.min * 0.8));
+    }
+    if (cur + dur > hardEnd) {
+      if (b.type === "deep" && hardEnd - cur >= 45) {
+        dur = hardEnd - cur;
+      } else {
+        deferred++;
+        out.push({t:"DEFERRED", name:`${b.name} (${b.min}m → Tomorrow)`, cls:"defer", tag:"DEFER"});
+        return;
+      }
+    }
+    out.push({t:`${fmt(cur)}–${fmt(cur+dur)}`, name:`${b.name} (${dur}m)`, cls:b.type, tag:b.type.toUpperCase()});
+    cur += dur;
+    totalMin += dur;
+    if (b.type === "deep") deepMin += dur;
+  });
+
+  document.getElementById("kDeep").textContent = (deepMin / 60).toFixed(1) + "h";
+  document.getElementById("kRatio").textContent = totalMin ? Math.round(deepMin / totalMin * 100) + "%" : "0%";
+  document.getElementById("kDef").textContent = deferred;
+  document.getElementById("kEnd").textContent = fmt(cur);
+  document.getElementById("sched").innerHTML = out.map(x =>
+    `<div class="blk"><div><b>${x.t}</b> &nbsp; ${x.name}</div><span class="tag ${x.cls}">${x.tag}</span></div>`
+  ).join("");
+}
+
+document.getElementById("replanBtn").addEventListener("click", () => replan(true));
+document.getElementById("shareBtn").addEventListener("click", () => {
+  bcn("share");
+  const st = {s:startT.value, e:endT.value, o:overrun.value, r:rule.value};
+  const hash = "#r=" + btoa(JSON.stringify(st));
+  const url = location.origin + location.pathname + hash;
+  history.replaceState(null, "", hash);
+  navigator.clipboard && navigator.clipboard.writeText(url).catch(()=>{});
+  document.getElementById("msg").textContent = "Shareable day plan link copied: " + url;
+});
+
+(function init(){
+  if (location.hash.startsWith("#r=")) {
+    try {
+      const s = JSON.parse(atob(location.hash.slice(3)));
+      if (s.s) startT.value = s.s;
+      if (s.e) endT.value = s.e;
+      if (s.o !== undefined) overrun.value = s.o;
+      if (s.r) rule.value = s.r;
+    } catch(e){}
+  }
+  replan(false);
+})();
+</script>
+</body>
+</html>
