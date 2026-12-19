@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "time-blocking-planner-mcp",
+  "display_name": "Time-Blocking & Re-Plan Rules Planner MCP",
+  "version": "0.1.0",
+  "description": "Build realistic time-blocked daily schedules around fixed meetings, recalculate on mid-day slips with deterministic re-plan rules, and audit calendar focus fragmentation offline.",
+  "author": {
+    "name": "DayPilot by DeskWorks AI",
+    "url": "https://4eok.185.8.106.224.sslip.io/h/M110?utm_source=mcp-registry&utm_medium=manifest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools"
+  },
+  "homepage": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools/tree/main/mcp-time-blocking",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/time-blocking-planner-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/time-blocking-planner-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "build_time_blocked_day",
+      "description": "Build a time-blocked daily schedule around fixed meetings, prioritized deep/shallow tasks, and recovery buffers."
+    },
+    {
+      "name": "replan_on_slip",
+      "description": "Recalculate remaining blocks when a meeting overruns or an interruption hits using deterministic DayPilot re-plan rules."
+    },
+    {
+      "name": "audit_focus_fragmentation",
+      "description": "Audit calendar meetings for meeting load %, unbroken 90m+ deep-work blocks, swiss-cheese micro-gaps, and focus fragmentation score."
+    }
+  ]
+}

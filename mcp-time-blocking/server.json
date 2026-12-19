@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/time-blocking-planner-mcp",
+  "title": "Time-Blocking & Re-Plan Rules Planner MCP",
+  "description": "Offline time-blocked daily schedule builder, mid-day slip re-plan engine & focus fragmentation auditor.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools",
+    "source": "github",
+    "subfolder": "mcp-time-blocking"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools/releases/download/time-blocking-mcp-v0.1.0/time-blocking-planner-mcp-0.1.0.mcpb",
+      "fileSha256": "b294f74db24e6d1aca8898c027d71c6e61e645e207501dd217241c01dbd02a15",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

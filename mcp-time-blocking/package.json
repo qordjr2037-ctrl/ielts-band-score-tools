@@ -1,0 +1,26 @@
+{
+  "name": "time-blocking-planner-mcp",
+  "version": "0.1.0",
+  "description": "Offline time-blocking daily schedule builder, slip re-plan engine, and calendar focus fragmentation auditor MCP server.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "time-blocking-planner-mcp": "./bin/time-blocking-planner-mcp.js"
+  },
+  "keywords": [
+    "mcp",
+    "time-blocking",
+    "daily-planner",
+    "schedule",
+    "deep-work",
+    "replan",
+    "productivity",
+    "claude-desktop"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools.git",
+    "directory": "mcp-time-blocking"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/M110?utm_source=mcp-registry&utm_medium=package"
+}
