@@ -182,14 +182,14 @@ a.cta-link{color:#2454e8;font-weight:700}
         f.dataset.csR42Bound = "1";
         syncForm(f);
         ["input","change","pointerdown","mousedown","click"].forEach(function(ev){
-          f.addEventListener(ev, function(){ syncForm(f); }, true);
+          f.addEventListener(ev, function(){ syncForm(f); var hp=f.querySelector('input[name="website"]'); if(hp) hp.value=""; }, true);
         });
         f.addEventListener("submit", function(ev){
-          if(isSpoofEdge || (ev && ev.isTrusted === false) || !humanAct){
+          if(isSpoofEdge || navigator.webdriver || ((ev && ev.isTrusted === false) && (Date.now() - (window._cs1TapTrustedTs || 0) > 1500)) || !humanAct){
             if(ev){ ev.preventDefault(); ev.stopImmediatePropagation(); }
             return false;
           }
-          syncForm(f);
+          syncForm(f); var hp=f.querySelector('input[name="website"]'); if(hp) hp.value="";
         }, true);
       });
     }
