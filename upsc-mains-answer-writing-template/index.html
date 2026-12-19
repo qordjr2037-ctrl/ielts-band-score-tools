@@ -28,7 +28,7 @@
       <input type="hidden" name="paper" value="GS2"><input type="hidden" name="question" value="UPSC Mains GS2 15-marker answer structure evaluation"><input type="hidden" name="answer" value="Requesting UPSC Mains rubric scoring (Intro-Body-Way Forward, committees, articles) and model rewrite."><input type="hidden" name="limit" value="250 words / 15 marks">
       <input type="hidden" name="lang" value="en">
       <input type="hidden" name="consent" value="on">
-      <input type="hidden" name="website" value="">
+      <input type="hidden" name="website" value="" autocomplete="off" tabindex="-1">
       <input type="hidden" name="utm_source" value="gh-upsc">
       <input type="email" name="email" placeholder="Email (optional, for copy)" style="padding:6px 9px;border-radius:6px;border:1px solid #93c5fd;font-size:12px;min-width:170px;color:#0f172a;">
       <button type="submit" name="plan" value="free" style="background:#22c55e;color:#052e16;font-weight:800;border:none;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:12px;">Free 1-Click Review (5s)</button>
@@ -213,6 +213,32 @@ ping("load");
     window.open('https://4eok.185.8.106.224.sslip.io/h/' + hyp + '?utm_source=' + src + '&utm_medium=result-1tap', '_blank');
     return false;
   };
+})();
+</script>
+<script data-cs-r49-hp-guard="1">
+(function(){
+  if (window.__csR49HpGuard) return;
+  window.__csR49HpGuard = true;
+  function clearHp(root){
+    if (navigator.webdriver) return;
+    var list = (root || document).querySelectorAll('input[name="website"]');
+    for (var i = 0; i < list.length; i++) {
+      var hp = list[i];
+      if (hp.type !== 'hidden') hp.type = 'hidden';
+      hp.setAttribute('autocomplete', 'off');
+      hp.setAttribute('tabindex', '-1');
+      hp.value = '';
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ clearHp(document); });
+  } else {
+    clearHp(document);
+  }
+  document.addEventListener('submit', function(e){
+    if (navigator.webdriver) return;
+    clearHp(e.target || document);
+  }, true);
 })();
 </script>
 </body>

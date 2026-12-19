@@ -56,7 +56,7 @@ ul{margin:8px 0 0;padding-left:18px}li{margin-bottom:5px;font-size:.9rem}
       <input type="hidden" name="update" value="Shipped a major workflow automation that cut weekly manual reporting time by 70%"><input type="hidden" name="role" value="Founder / Product Leader"><input type="hidden" name="past_posts" value="Concise, story-driven B2B lessons with concrete metrics and clear takeaways">
       <input type="hidden" name="lang" value="en">
       <input type="hidden" name="consent" value="on">
-      <input type="hidden" name="website" value="">
+      <input type="hidden" name="website" value="" autocomplete="off" tabindex="-1">
       <input type="hidden" name="utm_source" value="gh-postcraft">
       
       <button type="submit" name="plan" value="free" style="background:#22c55e;color:#052e16;font-weight:800;border:none;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:12px;">Free 1-Click Drafts (5s) (No Email · No Card)</button>
@@ -74,7 +74,7 @@ ul{margin:8px 0 0;padding-left:18px}li{margin-bottom:5px;font-size:.9rem}
   <div style="max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
     <div style="font-weight:700;">Turn your product update into 5 authentic employee LinkedIn advocacy posts</div>
     <form novalidate method="post" action="https://4eok.185.8.106.224.sslip.io/h/M120/order" target="_blank" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;" onsubmit="try{navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'/h/M120?src=gh-postcraft&t=cta',e:'cta',d:100,a:1,r:location.href.slice(0,120)}))}catch(e){}">
-      <input type="hidden" name="website" value="">
+      <input type="hidden" name="website" value="" autocomplete="off" tabindex="-1">
       <input type="hidden" name="lang" value="en">
       <input type="hidden" name="consent" value="on">
       <input type="hidden" name="update" value="Launched new self-serve analytics dashboard cutting reporting time by 60%">
@@ -411,6 +411,32 @@ analyze(document.getElementById("postInput").value, false);
     window.open('https://4eok.185.8.106.224.sslip.io/h/' + hyp + '?utm_source=' + src + '&utm_medium=result-1tap', '_blank');
     return false;
   };
+})();
+</script>
+<script data-cs-r49-hp-guard="1">
+(function(){
+  if (window.__csR49HpGuard) return;
+  window.__csR49HpGuard = true;
+  function clearHp(root){
+    if (navigator.webdriver) return;
+    var list = (root || document).querySelectorAll('input[name="website"]');
+    for (var i = 0; i < list.length; i++) {
+      var hp = list[i];
+      if (hp.type !== 'hidden') hp.type = 'hidden';
+      hp.setAttribute('autocomplete', 'off');
+      hp.setAttribute('tabindex', '-1');
+      hp.value = '';
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ clearHp(document); });
+  } else {
+    clearHp(document);
+  }
+  document.addEventListener('submit', function(e){
+    if (navigator.webdriver) return;
+    clearHp(e.target || document);
+  }, true);
 })();
 </script>
 </body>
