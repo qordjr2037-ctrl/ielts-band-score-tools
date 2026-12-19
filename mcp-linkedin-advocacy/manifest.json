@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "linkedin-advocacy-post-mcp",
+  "display_name": "PostCraft LinkedIn Advocacy & Hook Linter MCP",
+  "version": "1.0.0",
+  "description": "Score LinkedIn opening hooks for the 210-char mobile fold, lint employee advocacy posts for reach penalties, and rewrite company news into 3 authentic employee voices offline.",
+  "author": {
+    "name": "PostCraft Advocacy",
+    "url": "https://4eok.185.8.106.224.sslip.io/h/M120?utm_source=mcp-registry&utm_medium=manifest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/ielts-band-score-tools/postcraft/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/linkedin-advocacy-post-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/linkedin-advocacy-post-mcp.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "score_linkedin_hook",
+      "description": "Score a LinkedIn post opening hook (0-100) for mobile 210-char fold fit, specificity, and AI-slop clichés, with 3 stronger rewrites."
+    },
+    {
+      "name": "rewrite_company_news_post",
+      "description": "Turn a company announcement or release note into 3 authentic employee-voice LinkedIn drafts (Operator, Consultant, Story)."
+    },
+    {
+      "name": "lint_linkedin_advocacy_post",
+      "description": "Audit a LinkedIn draft offline for outbound-link penalties, hashtag spam, wall-of-text density, and AI-slop clichés."
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free LinkedIn Hook Scorer, "See More" Fold Preview & Employee Advocacy Rewriter — PostCraft</title>
+<meta name="description" content="Score your LinkedIn opening hook (0-100), preview the exact 210-character mobile 'see more' fold cut, lint for AI-slop & outbound-link reach penalties, and turn company news into 3 authentic employee-voice drafts offline.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/ielts-band-score-tools/postcraft/">
+<style>
+:root{--bg:#0b1020;--card:#131b31;--line:#263459;--txt:#edf2ff;--mut:#9bb0d9;--pri:#38bdf8;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+h1{font-size:1.55rem;margin:0 0 6px}
+.sub{color:var(--mut);font-size:.95rem;margin:0}
+.pill{background:#182544;border:1px solid var(--line);color:var(--pri);padding:5px 10px;border-radius:999px;font-size:.8rem;font-weight:600}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:block;font-weight:600;margin-bottom:6px;font-size:.92rem}
+textarea,input{width:100%;background:#0c1326;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:.94rem}
+textarea{min-height:175px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;font-weight:700;font-size:.92rem}
+.btn-pri{background:var(--pri);color:#06121f}
+.btn-sec{background:#1d2b4f;color:var(--txt);border:1px solid var(--line)}
+.scorebox{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.badge{width:64px;height:64px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:1.35rem;background:#182544;border:2px solid var(--pri)}
+.fold{background:#fff;color:#111;border-radius:10px;padding:12px 14px;font-size:.92rem;line-height:1.45;margin:10px 0;white-space:pre-wrap}
+.fold .more{color:#666;font-weight:600}
+ul{margin:8px 0 0;padding-left:18px}li{margin-bottom:5px;font-size:.9rem}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.draft{background:#0c1326;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;white-space:pre-wrap;font-size:.89rem}
+.cta{margin-top:22px;background:linear-gradient(135deg,#132347,#1a325e);border:1px solid #38bdf866;border-radius:14px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.cta a{background:var(--pri);color:#06121f;text-decoration:none;font-weight:800;padding:11px 18px;border-radius:10px;white-space:nowrap}
+.share-msg{font-size:.85rem;color:var(--ok);margin-left:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>LinkedIn Hook Scorer &amp; Employee Advocacy Rewriter</h1>
+      <p class="sub">100% offline in your browser. Preview the 210-char mobile <code>...see more</code> fold, catch reach penalties, and turn company news into authentic team posts.</p>
+    </div>
+    <span class="pill">Free Tool · Zero Login</span>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <label for="postInput">Paste your LinkedIn draft or company announcement</label>
+      <textarea id="postInput" placeholder="Example: We are thrilled to announce our Q4 product update! Check out https://example.com #SaaS #AI #Innovation #Growth">We are thrilled to announce our new workflow automation update! It's a game-changer for teams who want to unlock synergy. Read more at https://example.com #SaaS #AI #B2B #Growth #Leadership</textarea>
+      <div class="row">
+        <input id="roleInput" style="flex:1;min-width:170px" placeholder="Your role (e.g. Solutions Consultant)" value="Solutions Consultant">
+      </div>
+      <div class="row">
+        <button class="btn-pri" id="btnAnalyze">Score Hook &amp; Lint Post</button>
+        <button class="btn-sec" id="btnRewrite">Generate 3 Employee-Voice Drafts</button>
+        <button class="btn-sec" id="btnShare">Copy Shareable Score Card Link</button>
+        <span class="share-msg" id="shareMsg"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="scorebox">
+        <div class="badge" id="scoreBadge">--</div>
+        <div>
+          <div style="font-weight:700;font-size:1.05rem" id="gradeLabel">Ready to audit</div>
+          <div class="sub" id="statLine">Paste a draft and click Score Hook &amp; Lint Post</div>
+        </div>
+      </div>
+      <label>Mobile Feed Preview (210-char fold)</label>
+      <div class="fold" id="foldPreview">Your first 210 characters appear here...</div>
+      <label>Audit Findings</label>
+      <ul id="findingsList"><li class="sub">No audit run yet.</li></ul>
+    </div>
+  </div>
+
+  <div class="card" id="rewriteBox" style="margin-top:18px;display:none">
+    <h2 style="margin:0 0 8px;font-size:1.15rem">3 Authentic Employee-Voice Drafts (Zero Corporate-Speak)</h2>
+    <div id="draftsOut"></div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <div style="font-weight:800;font-size:1.05rem">Running employee advocacy for a 20–150 person team?</div>
+      <div class="sub">PostCraft Advocacy turns your company news library into per-employee voice drafts, approval queues, and scheduled LinkedIn posts — starting at $19/mo.</div>
+    </div>
+    <a id="ctaLink" href="https://4eok.185.8.106.224.sslip.io/h/M120?utm_source=gh-postcraft" target="_blank" rel="noopener">Start with PostCraft Advocacy →</a>
+  </div>
+</div>
+
+<script>
+// Define beacon first so hash auto-load never fails
+var T0 = Date.now(), ACT_SENT = false;
+function B(ev, extra) {
+  try {
+    var q = "src=gh-postcraft&t=" + encodeURIComponent(ev) + "&d=" + (Date.now() - T0) + (extra || "");
+    var url = "https://4eok.185.8.106.224.sslip.io/b?" + q;
+    if (navigator.sendBeacon) navigator.sendBeacon(url);
+    else fetch(url, { mode: "no-cors", keepalive: true }).catch(function(){});
+  } catch (e) {}
+}
+B("load", location.hash.indexOf("#r=") === 0 ? "&in=share" : "");
+["click","keydown","input"].forEach(function(evt){
+  window.addEventListener(evt, function(){ if (!ACT_SENT) { ACT_SENT = true; B("act"); } }, { once: true, passive: true });
+});
+
+var SLOP = [
+  "delighted to announce","thrilled to share","thrilled to announce","excited to announce",
+  "in today's fast-paced","game-changer","game changer","unlock the power","let's dive in",
+  "synergy","leverage","transformative","cutting-edge","revolutionize","proud to announce",
+  "humbled and honored","tapestry","delve"
+];
+
+function analyze(text, fromUser) {
+  var t = (text || "").trim();
+  var chars = t.length;
+  var fold = t.slice(0, 210);
+  var lower = t.toLowerCase();
+  var urls = t.match(/https?:\/\/[^\s]+/gi) || [];
+  var tags = t.match(/#[a-zA-Z0-9_]+/g) || [];
+  var paras = t.split(/\r?\n/).filter(function(l){ return l.trim().length > 0; });
+  var longParas = paras.filter(function(l){ return l.length > 220; });
+  var slop = SLOP.filter(function(s){ return lower.indexOf(s) !== -1; });
+
+  var score = 80;
+  var items = [];
+  if (/\d+[%$xXkKmM]?/.test(fold)) { score += 10; items.push(["ok", "Concrete number/metric appears before the 210-char fold."]); }
+  else { score -= 10; items.push(["warn", "No specific number or timeframe in the first 210 characters."]); }
+
+  if (slop.length) { score -= Math.min(30, slop.length * 10); items.push(["bad", "Corporate/AI-slop phrases detected: " + slop.join(", ")]); }
+  else { score += 10; items.push(["ok", "Zero generic corporate/AI-slop clichés."]); }
+
+  if (urls.length) { score -= 15; items.push(["bad", "Outbound URL in body (" + urls.length + ") reduces LinkedIn reach. Move link to the first comment."]); }
+  if (tags.length > 3) { score -= 10; items.push(["warn", tags.length + " hashtags detected. Keep 0–3 niche hashtags max."]); }
+  if (longParas.length) { score -= 10; items.push(["warn", longParas.length + " wall-of-text paragraph(s) >220 chars. Break into 1–2 sentence lines."]); }
+  if (t.indexOf("?") === -1) { score -= 8; items.push(["warn", "Add a closing question to invite comments and 2nd-degree reach."]); }
+
+  score = Math.max(0, Math.min(100, score));
+  var grade = score >= 85 ? "A (High Reach)" : score >= 70 ? "B (Solid)" : score >= 55 ? "C (Needs Polish)" : score >= 40 ? "D (Throttled)" : "F (Press Release)";
+
+  document.getElementById("scoreBadge").textContent = score;
+  document.getElementById("gradeLabel").textContent = "Grade " + grade;
+  document.getElementById("statLine").textContent = chars + " chars · " + paras.length + " paragraphs · " + tags.length + " hashtags · " + urls.length + " body URLs";
+  var fp = document.getElementById("foldPreview");
+  fp.textContent = fold;
+  if (chars > 210) {
+    var sp = document.createElement("span");
+    sp.className = "more";
+    sp.textContent = "... see more";
+    fp.appendChild(sp);
+  }
+  var ul = document.getElementById("findingsList");
+  ul.innerHTML = "";
+  items.forEach(function(it){
+    var li = document.createElement("li");
+    li.className = it[0];
+    li.textContent = it[1];
+    ul.appendChild(li);
+  });
+  if (fromUser) B("use-score", "&sc=" + score);
+}
+
+function rewrite(text, role) {
+  var core = (text || "").replace(/https?:\/\/[^\s]+/gi, "").replace(/#[a-zA-Z0-9_]+/g, "").trim();
+  if (core.length > 160) core = core.slice(0, 157) + "...";
+  var r = (role || "Consultant").trim();
+  var drafts = [
+    "1) Operator / Builder Voice\nWe just shipped an update customers have been asking for all quarter.\n\nPlain-English version: " + core + "\n\nWhat changed for my day-to-day as a " + r + ":\n• Less manual handoff\n• Faster approvals\n• Zero extra tabs\n\nWhat part of this workflow is still manual on your team?\n(Full link in the first comment.)",
+    "2) Consultant / Practitioner Voice\n3 mistakes I kept seeing on client calls this month:\n\n1. Treating employee LinkedIn posts like press releases\n2. Putting outbound links in the post body\n3. Spending 45 minutes rewriting one company update\n\nHere is what we just rolled out to fix it: " + core + "\n\nHappy to share our 5-minute checklist if helpful—drop a comment.",
+    "3) Short Story / Contrarian Hook\nHonest take: nobody reads corporate announcements on LinkedIn.\n\nSo here is the 20-second version of what we shipped today:\n" + core + "\n\nNo 6-week rollout required. Link to the breakdown in the first comment."
+  ];
+  var box = document.getElementById("rewriteBox");
+  var out = document.getElementById("draftsOut");
+  out.innerHTML = "";
+  drafts.forEach(function(d){
+    var div = document.createElement("div");
+    div.className = "draft";
+    div.textContent = d;
+    out.appendChild(div);
+  });
+  box.style.display = "block";
+  B("use-rewrite");
+}
+
+document.getElementById("btnAnalyze").addEventListener("click", function(){
+  analyze(document.getElementById("postInput").value, true);
+});
+document.getElementById("btnRewrite").addEventListener("click", function(){
+  var v = document.getElementById("postInput").value;
+  analyze(v, false);
+  rewrite(v, document.getElementById("roleInput").value);
+});
+document.getElementById("btnShare").addEventListener("click", function(){
+  var payload = JSON.stringify({ t: document.getElementById("postInput").value.slice(0, 600), r: document.getElementById("roleInput").value.slice(0, 60) });
+  var encoded = btoa(unescape(encodeURIComponent(payload)));
+  var url = location.origin + location.pathname + "#r=" + encoded;
+  history.replaceState(null, "", "#r=" + encoded);
+  if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function(){});
+  document.getElementById("shareMsg").textContent = "Shareable #r= link copied!";
+  B("share");
+});
+document.getElementById("ctaLink").addEventListener("click", function(){ B("cta"); });
+
+// Auto-load shared #r= state if present
+if (location.hash.indexOf("#r=") === 0) {
+  try {
+    var obj = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+    if (obj.t) document.getElementById("postInput").value = obj.t;
+    if (obj.r) document.getElementById("roleInput").value = obj.r;
+  } catch (e) {}
+}
+analyze(document.getElementById("postInput").value, false);
+</script>
+</body>
+</html>

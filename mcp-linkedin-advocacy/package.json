@@ -1,0 +1,10 @@
+{
+  "name": "linkedin-advocacy-post-mcp",
+  "version": "1.0.0",
+  "description": "Offline LinkedIn hook scorer, mobile 'see more' fold linter, and employee-voice company news rewriter MCP server.",
+  "bin": {
+    "linkedin-advocacy-post-mcp": "./bin/linkedin-advocacy-post-mcp.js"
+  },
+  "license": "MIT",
+  "keywords": ["mcp", "linkedin", "employee-advocacy", "linkedin-hook", "social-media", "b2b-marketing"]
+}

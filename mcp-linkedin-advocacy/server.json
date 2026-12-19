@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/linkedin-advocacy-post-mcp",
+  "title": "PostCraft LinkedIn Advocacy & Hook Linter MCP",
+  "description": "Offline LinkedIn hook scorer, 210-char mobile fold linter, and employee-voice company news rewriter MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools",
+    "source": "github",
+    "subfolder": "mcp-linkedin-advocacy"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools/releases/download/linkedin-advocacy-mcp-v1.0.0/linkedin-advocacy-post-mcp-1.0.0.mcpb",
+      "fileSha256": "e65bb394136fe546162bc6cebb8f9d34a969b35d77fd9e24a9e944eef260d320",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
