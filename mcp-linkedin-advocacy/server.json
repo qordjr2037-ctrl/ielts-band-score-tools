@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.qordjr2037-ctrl/linkedin-advocacy-post-mcp",
   "title": "PostCraft LinkedIn Advocacy & Hook Linter MCP",
-  "description": "Offline LinkedIn hook scorer, 210-char mobile fold linter, and employee-voice company news rewriter MCP.",
+  "description": "Offline LinkedIn hook scorer, mobile fold linter, and employee-voice advocacy post rewriter MCP.",
   "repository": {
     "url": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools",
     "source": "github",
