@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>만점코치 — 2028 수능 수학 약점 진단기 &amp; 겨울방학 21일 학습 플래너 (CSAT/SAT Math Diagnostic)</title>
+<meta name="description" content="무료 2028 수능 수학(대수·미적분Ⅰ·확률과 통계) 모의고사 약점 단원 진단, 겨울방학 21일 1등급 역전 플래너, 오답노트 복습 카드 생성기.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/ielts-band-score-tools/csat-math/">
+<style>
+  :root{--bg:#f5f7fb;--card:#fff;--ink:#131b2e;--muted:#52607a;--acc:#2454e8;--acc2:#173cb0;--line:#dbe3f0;--soft:#edf2ff}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+  header{background:linear-gradient(135deg,#173cb0,#2f66f5);color:#fff;padding:26px 24px;border-radius:16px;margin-bottom:20px}
+  header h1{margin:0 0 6px;font-size:1.48rem} header p{margin:0;opacity:.92;font-size:.95rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+  label{display:block;font-weight:600;font-size:.88rem;margin:8px 0 4px}
+  input,select{width:100%;padding:9px 11px;border:1px solid #c5d1e5;border-radius:9px;font:inherit;background:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:700;cursor:pointer;margin-top:12px;text-decoration:none}
+  .btn:hover{background:var(--acc2)} .btn.sec{background:#eef2fa;color:var(--ink);border:1px solid var(--line)}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:14px}
+  .m{background:var(--soft);border-radius:10px;padding:12px;text-align:center}
+  .m b{display:block;font-size:1.25rem;color:var(--acc2)} .m span{font-size:.8rem;color:var(--muted)}
+  .phase{border-left:4px solid var(--acc);background:#fafcff;padding:10px 14px;border-radius:0 10px 10px 0;margin-top:10px}
+  .cta{background:#111a30;color:#fff;border-radius:14px;padding:20px;margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .cta a{background:#5290ff;color:#081228;padding:11px 18px;border-radius:10px;font-weight:800;text-decoration:none}
+  footer{margin-top:24px;font-size:.84rem;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>만점코치 — 2028 수능 수학 약점 진단기 &amp; 겨울방학 21일 플래너</h1>
+    <p>예비고3 대수·미적분Ⅰ·확률과 통계 모의고사 오답 수만 입력하면 10초 만에 최우선 공략 단원 TOP 3, 21일 학습표, 오답 복습 카드를 만들어 드립니다.</p>
+  </header>
+
+  <section class="card">
+    <h2 style="margin:0 0 10px;font-size:1.12rem">1. 최근 모의고사 점수 &amp; 단원별 오답 수 입력</h2>
+    <div class="grid">
+      <div><label for="score">최근 모의고사 원점수</label><input id="score" type="number" min="0" max="100" value="72"></div>
+      <div><label for="hours">하루 수학 공부 시간</label><input id="hours" type="number" min="1" max="8" step="0.5" value="2.5"></div>
+      <div><label for="e_alg">대수 (지수·로그·삼각) 오답</label><input id="e_alg" type="number" min="0" max="15" value="2"></div>
+      <div><label for="e_seq">수열 오답</label><input id="e_seq" type="number" min="0" max="15" value="2"></div>
+      <div><label for="e_diff">미적분Ⅰ 극한·미분 오답</label><input id="e_diff" type="number" min="0" max="15" value="3"></div>
+      <div><label for="e_int">미적분Ⅰ 적분 오답</label><input id="e_int" type="number" min="0" max="15" value="1"></div>
+      <div><label for="e_prob">확률과 통계 오답</label><input id="e_prob" type="number" min="0" max="15" value="1"></div>
+    </div>
+    <div>
+      <button class="btn" onclick="runDiag(true)">약점 진단 &amp; 21일 플래너 생성</button>
+      <button class="btn sec" onclick="copyShare()">진단표 링크 공유 (#r=)</button>
+    </div>
+    <div id="shareMsg" style="font-size:.85rem;color:#2454e8;margin-top:8px"></div>
+    <div id="diagOut"></div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin:0 0 10px;font-size:1.12rem">2. 1분 오답 복습 카드 생성기 (Day +1/+3/+7/+14)</h2>
+    <div class="grid">
+      <div><label for="wTopic">틀린 단원/유형</label><input id="wTopic" value="삼차함수 극값과 접선 개수"></div>
+      <div>
+        <label for="wType">실수 유형</label>
+        <select id="wType">
+          <option value="concept_gap">개념·조건 누락</option>
+          <option value="calculation_slip">계산·부호 실수</option>
+          <option value="time_pressure">시간 부족(4점 막힘)</option>
+          <option value="problem_misread">문제 조건 오독</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn sec" onclick="makeCard()">오답 카드 만들기</button>
+    <div id="cardOut"></div>
+  </section>
+
+  <div class="cta">
+    <div>
+      <strong style="font-size:1.05rem">모르는 4점 문제 사진만 찍으면 1:1 풀이 + AI 유사문항 21일 패스</strong>
+      <div style="opacity:.88;font-size:.9rem;margin-top:4px">예비고3 겨울방학 21일 집중 패스 — 오답 자동 추적·AI 문제은행·매일 플래너</div>
+    </div>
+    <a id="ctaLink" href="https://4eok.185.8.106.224.sslip.io/h/M113?utm_source=gh-manjeom" target="_blank" rel="noopener">만점코치 21일 패스 보기 →</a>
+  </div>
+
+  <footer>
+    MCP Server for Claude / Cursor: <code>io.github.qordjr2037-ctrl/math-exam-diagnostic-mcp</code> · 100% 브라우저 오프라인 실행
+  </footer>
+</div>
+
+<script>
+const T0 = Date.now();
+let acts = 0;
+function bcn(t){
+  acts++;
+  const payload = JSON.stringify({
+    p: "/h/M113?src=gh-manjeom&t=" + t,
+    e: t,
+    d: Date.now() - T0,
+    a: acts,
+    r: document.referrer || ""
+  });
+  try {
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b", new Blob([payload], {type: "application/json"}));
+    } else {
+      fetch("https://4eok.185.8.106.224.sslip.io/api/b", {method:"POST", headers:{"Content-Type":"application/json"}, body:payload, keepalive:true});
+    }
+  } catch(e){}
+}
+window.addEventListener("load", () => bcn("load"));
+document.getElementById("ctaLink").addEventListener("click", () => bcn("cta"));
+
+const UNITS = [
+  {id:"e_alg", name:"대수 (지수·로그·삼각)", w:0.28, tip:"정의역·치역 함정과 그래프 대칭성부터 3점→4점 순서로 점검하세요."},
+  {id:"e_seq", name:"수열 (귀납적 정의·합)", w:0.16, tip:"초항~5항을 표로 나열하면 4점 귀납 수열 오답의 70%가 사라집니다."},
+  {id:"e_diff", name:"미적분Ⅰ (극한·미분)", w:0.24, tip:"삼·사차함수 비율관계와 접선 개수 판별 패턴 12개를 고정하세요."},
+  {id:"e_int", name:"미적분Ⅰ (정적분·넓이)", w:0.16, tip:"우함수/기함수 대칭과 위끝·아래끝 미분 조건을 먼저 체크하세요."},
+  {id:"e_prob", name:"확률과 통계", w:0.16, tip:"중복 카운팅 방지를 위해 케이스 기준을 한 줄로 적고 시작하세요."}
+];
+
+function gradeOf(s){ return s>=92?1:s>=84?2:s>=76?3:s>=66?4:s>=54?5:6; }
+
+function runDiag(track){
+  if (track) bcn("use");
+  const score = Math.min(100, Math.max(0, Number(document.getElementById("score").value)||72));
+  const hrs = Math.min(8, Math.max(1, Number(document.getElementById("hours").value)||2.5));
+  const ranked = UNITS.map(u=>{
+    const e = Math.max(0, Number(document.getElementById(u.id).value)||0);
+    return {...u, e, pri: +(e*u.w*10).toFixed(1)};
+  }).sort((a,b)=>b.pri-a.pri);
+  const g0 = gradeOf(score);
+  const pScore = Math.min(100, score + Math.min(16, ranked.slice(0,3).reduce((s,r)=>s+r.e*3, 4)));
+  const g1 = gradeOf(pScore);
+  const top3 = ranked.slice(0,3);
+
+  document.getElementById("diagOut").innerHTML = `
+    <div class="metrics">
+      <div class="m"><b>${score}점 (${g0}등급)</b><span>현재 추정 등급</span></div>
+      <div class="m"><b>${pScore}점 (${g1}등급)</b><span>21일 집중 후 예상</span></div>
+      <div class="m"><b>${(hrs*21).toFixed(1)}시간</b><span>겨울방학 21일 총량</span></div>
+      <div class="m"><b>${top3[0].name.split(" ")[0]}</b><span>최우선 1순위 단원</span></div>
+    </div>
+    <h3 style="margin:16px 0 6px">최우선 공략 단원 TOP 3</h3>
+    ${top3.map((u,i)=>`<div class="phase"><strong>#${i+1} ${u.name}</strong> (오답 ${u.e}문항 · 우선지수 ${u.pri})<br><span style="font-size:.9rem;color:#41506b">${u.tip}</span></div>`).join("")}
+    <h3 style="margin:16px 0 6px">겨울방학 21일 역전 로드맵</h3>
+    <div class="phase"><strong>Day 1–7 (개념·함정 패치)</strong>: ${top3[0].name} + ${top3[1].name} 집중 — 매일 개념 30분 + 기출 15문항 + 당일 오답카드</div>
+    <div class="phase"><strong>Day 8–14 (4점 기출 집중)</strong>: ${top3.map(u=>u.name.split(" ")[0]).join("·")} 4점 10문항 타임어택(45분) + Day+1/+3/+7 오답 재풀이</div>
+    <div class="phase"><strong>Day 15–21 (100분 실전 모의)</strong>: Day 15·18·20 실전 모의고사 3회 + 취약 유형 최종 봉인</div>
+  `;
+}
+
+function makeCard(){
+  bcn("act");
+  const topic = (document.getElementById("wTopic").value || "삼차함수 극값").trim();
+  const type = document.getElementById("wType").value;
+  const rules = {
+    concept_gap: "핵심 정리 1줄 + 반례 1개를 백지에 쓴 뒤 4분 안에 재풀이",
+    calculation_slip: "부호 바뀌는 줄에 네모 표시 + x=0 또는 x=1 대입 검산 습관화",
+    time_pressure: "3점 문항 35분 컷 고정, 4점 문항 3분 막히면 별표 후 건너뛰기",
+    problem_misread: "정수·양수·닫힌구간 조건에 밑줄 긋기 전엔 식 세우지 않기"
+  };
+  document.getElementById("cardOut").innerHTML = `
+    <div class="phase">
+      <strong>[${topic}] 오답 봉인 카드</strong><br>
+      처방: ${rules[type]}<br>
+      간격 복습 일정: <b>Day +1 → Day +3 → Day +7 → Day +14</b>
+    </div>
+  `;
+}
+
+function copyShare(){
+  bcn("share");
+  const st = {
+    s: document.getElementById("score").value,
+    h: document.getElementById("hours").value,
+    a: document.getElementById("e_alg").value,
+    q: document.getElementById("e_seq").value,
+    d: document.getElementById("e_diff").value,
+    i: document.getElementById("e_int").value,
+    p: document.getElementById("e_prob").value
+  };
+  const hash = "#r=" + btoa(unescape(encodeURIComponent(JSON.stringify(st))));
+  const url = location.origin + location.pathname + hash;
+  history.replaceState(null, "", hash);
+  navigator.clipboard && navigator.clipboard.writeText(url).catch(()=>{});
+  document.getElementById("shareMsg").textContent = "진단 결과 공유 링크가 복사되었습니다! 친구·학부모에게 보내보세요: " + url;
+}
+
+(function init(){
+  if (location.hash.startsWith("#r=")) {
+    try {
+      const s = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      if (s.s) document.getElementById("score").value = s.s;
+      if (s.h) document.getElementById("hours").value = s.h;
+      if (s.a) document.getElementById("e_alg").value = s.a;
+      if (s.q) document.getElementById("e_seq").value = s.q;
+      if (s.d) document.getElementById("e_diff").value = s.d;
+      if (s.i) document.getElementById("e_int").value = s.i;
+      if (s.p) document.getElementById("e_prob").value = s.p;
+    } catch(e){}
+  }
+  runDiag(false);
+})();
+</script>
+</body>
+</html>

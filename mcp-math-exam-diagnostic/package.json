@@ -1,0 +1,10 @@
+{
+  "name": "math-exam-diagnostic-mcp",
+  "version": "1.0.0",
+  "description": "Offline CSAT/SAT math weakness diagnostic, 21-day winter study planner & spaced wrong-note MCP.",
+  "main": "index.js",
+  "bin": {
+    "math-exam-diagnostic-mcp": "index.js"
+  },
+  "license": "MIT"
+}
