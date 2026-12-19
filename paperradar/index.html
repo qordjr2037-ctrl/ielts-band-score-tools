@@ -205,7 +205,7 @@ document.getElementById("shareBtn").addEventListener("click", () => {
 </script>
 
 <!-- cs-r35-dual-dwell-beacon -->
-<script>(function(){var s0=Date.now(),a=0,sent=0;["pointerdown","keydown","scroll"].forEach(function(ev){window.addEventListener(ev,function(){a++;},{passive:true});});function flush(){if(sent)return;sent=1;var d=Date.now()-s0;var body=JSON.stringify({src:"gh-paperradar",p:location.pathname,r:(document.referrer||location.search||location.hash||"").slice(0,120),e:"act",d:d,a:a});try{if(navigator.sendBeacon){navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",new Blob([body],{type:"text/plain"}));return;}}catch(_){}try{fetch("https://4eok.185.8.106.224.sslip.io/api/b",{method:"POST",mode:"no-cors",keepalive:true,body:body});}catch(_){}}document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flush();});window.addEventListener("pagehide",flush);})();</script>
+<script>(function(){var s0=Date.now(),a=0,sent=0;["pointerdown","keydown","scroll"].forEach(function(ev){window.addEventListener(ev,function(){a++;},{passive:true});});function flush(){if(sent)return;sent=1;var d=Date.now()-s0;var body=JSON.stringify({src:"gh-paperradar",p:"/h/M109?src=gh-paperradar&t=act",r:(document.referrer||location.search||location.hash||"").slice(0,120),e:"act",d:d,a:a});try{if(navigator.sendBeacon){navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",new Blob([body],{type:"text/plain"}));return;}}catch(_){}try{fetch("https://4eok.185.8.106.224.sslip.io/api/b",{method:"POST",mode:"no-cors",keepalive:true,body:body});}catch(_){}}document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flush();});window.addEventListener("pagehide",flush);})();</script>
 
 <!-- cs-r39-express-sync -->
 <script>(function(){try{var qp=new URLSearchParams(location.search),utm=qp.get("utm_source");document.querySelectorAll('form[action*="/order"]').forEach(function(f){f.addEventListener("submit",function(){try{if(utm){var u=f.querySelector('input[name="utm_source"]');if(u)u.value=utm.slice(0,60);}var g=function(id){var el=document.getElementById(id);return el?(el.value||el.textContent||"").trim():"";};var setF=function(n,v){if(!v)return;var inp=f.querySelector('[name="'+n+'"]');if(inp)inp.value=v.slice(0,2500);};if(document.getElementById("body")&&(document.getElementById("from")||document.getElementById("subject")||document.getElementById("subj"))){var parts=[g("from")?"From: "+g("from"):"",g("replyTo")||g("reply")?"Reply-To: "+(g("replyTo")||g("reply")):"",g("subject")||g("subj")?"Subject: "+(g("subject")||g("subj")):"",g("body")].filter(Boolean).join(" | ");setF("suspicious",parts);}if(document.getElementById("startT")&&document.getElementById("endT")){setF("hours",g("startT")+"-"+g("endT"));var ov=g("overrun"),sc=g("sched");if(sc)setF("tasks",(ov?"Overrun "+ov+"m | ":"")+sc.replace(/\s+/g," "));}if(document.getElementById("sAuth")||document.getElementById("sFind")){var tbl=document.querySelector("table");var abs=(tbl?tbl.innerText:g("sFind")).replace(/\s+/g," ").trim();setF("abstracts",abs);if(g("sFind"))setF("question",g("sFind"));}if(document.getElementById("essay")){setF("essay",g("essay"));}}catch(_){}});});}catch(_){}})();</script>
@@ -348,6 +348,72 @@ document.addEventListener("change",function(){document.querySelectorAll('form[ac
       document.querySelectorAll('form[action*="/order"]').forEach(syncForm);
     }, true);
   }catch(_){}
+})();</script>
+
+
+<!-- cs-sticky-r44 -->
+<style id="cs-sticky-r44-css">
+body{padding-bottom:74px!important}
+#cs-sticky-r44{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-top:1px solid rgba(148,163,184,.25);padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:nowrap;box-shadow:0 -4px 18px rgba(0,0,0,.25);font-family:system-ui,-apple-system,sans-serif}
+#cs-sticky-r44 button{border:0;border-radius:8px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;line-height:1.2;white-space:nowrap}
+#cs-sticky-r44 .cs-s-cta{background:#16a34a;color:#fff;flex:1;max-width:310px}
+#cs-sticky-r44 .cs-s-cta:hover{background:#15803d}
+#cs-sticky-r44 .cs-s-share{background:#1e293b;color:#e2e8f0;border:1px solid #475569}
+#cs-sticky-r44 .cs-s-share:hover{background:#334155}
+</style>
+<div id="cs-sticky-r44" role="region" aria-label="Quick actions">
+  <button type="button" class="cs-s-cta" id="cs-s-cta-btn">⚡ Free 5s Evidence Matrix Report (1-Tap)</button>
+  <button type="button" class="cs-s-share" id="cs-s-share-btn">🔗 Share #r=</button>
+</div>
+<script id="cs-sticky-r44-js">(function(){
+  var B="https://4eok.185.8.106.224.sslip.io/api/b",t0=Date.now(),uSent=0;
+  function refStr(){return (location.search||location.hash||document.referrer||"").slice(0,200);}
+  function ping(ev){
+    try{
+      var payload=JSON.stringify({p:"/h/M109?src=gh-paperradar&t="+ev,e:ev,d:Date.now()-t0,a:1,r:refStr()});
+      if(navigator.sendBeacon){navigator.sendBeacon(B,new Blob([payload],{type:"text/plain"}));}
+    }catch(_){}
+  }
+  document.addEventListener("input",function(e){
+    if(!uSent && e && e.isTrusted){uSent=1;ping("use-interact");}
+  },true);
+  document.addEventListener("change",function(e){
+    if(!uSent && e && e.isTrusted){uSent=1;ping("use-interact");}
+  },true);
+  var ctaBtn=document.getElementById("cs-s-cta-btn");
+  if(ctaBtn){
+    ctaBtn.addEventListener("click",function(ev){
+      if(ev && ev.isTrusted===false) return;
+      ping("use-sticky-cta");
+      var f=document.querySelector('form[action*="/h/M109/order"]');
+      if(f){
+        if(location.search){
+          try{
+            var u=new URL(f.action);
+            new URLSearchParams(location.search).forEach(function(v,k){if(!u.searchParams.has(k))u.searchParams.set(k,v);});
+            f.action=u.toString();
+          }catch(_){}
+        }
+        var freeBtn=f.querySelector('button[value="free"],button[type="submit"]');
+        if(freeBtn){freeBtn.click();}
+        else{f.scrollIntoView({behavior:"smooth",block:"center"});}
+      }else{
+        window.open("https://4eok.185.8.106.224.sslip.io/h/M109?utm_source=gh-paperradar&utm_medium=sticky","_blank","noopener");
+      }
+    });
+  }
+  var shBtn=document.getElementById("cs-s-share-btn");
+  if(shBtn){
+    shBtn.addEventListener("click",function(){
+      ping("use-share");
+      var base=location.href.split("#")[0];
+      var shareUrl=location.hash && location.hash.indexOf("#r=")===0 ? location.href : (base+"#r="+encodeURIComponent("gh-paperradar-"+Math.floor(Date.now()/60000)));
+      try{history.replaceState(null,"",shareUrl);}catch(_){}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(shareUrl).then(function(){shBtn.textContent="✅ Copied!";setTimeout(function(){shBtn.textContent="🔗 Share #r=";},1800);}).catch(function(){shBtn.textContent="🔗 #r= Ready";});
+      }else{shBtn.textContent="🔗 #r= Ready";}
+    });
+  }
 })();</script>
 
 </body>
