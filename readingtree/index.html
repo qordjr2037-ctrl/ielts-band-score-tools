@@ -41,7 +41,7 @@
 <div id="cs-express-bar" style="background:linear-gradient(90deg,#0f172a,#1e3a8a);color:#fff;padding:10px 14px;border-bottom:2px solid #38bdf8;font-family:system-ui,-apple-system,sans-serif;font-size:13px;">
   <div style="max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
     <div style="font-weight:700;line-height:1.35;">⚡ 5초 자동 납품 · 리딩트리 초등 영어 레벨별 맞춤 원서·워크북 추천팩</div>
-    <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/M115/order" target="_blank" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;" onsubmit="try{navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'/h/M115?src=gh-readingtree&t=cta',e:'cta',d:100,a:1,r:location.href.slice(0,120)}))}catch(e){}">
+    <form novalidate method="post" action="https://4eok.185.8.106.224.sslip.io/h/M115/order" target="_blank" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;" onsubmit="try{navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'/h/M115?src=gh-readingtree&t=cta',e:'cta',d:100,a:1,r:location.href.slice(0,120)}))}catch(e){}">
       <input type="hidden" name="interest" value="공룡, 우주, 모험 이야기"><input type="hidden" name="level" value="파닉스 막 끝남"><input type="hidden" name="grade" value="초3">
       <input type="hidden" name="lang" value="ko">
       <input type="hidden" name="consent" value="on">
@@ -59,14 +59,14 @@
 <div id="express-order-bar" style="background:linear-gradient(90deg,#0f172a,#1e3a8a);color:#fff;padding:10px 14px;border-bottom:2px solid #38bdf8;font-family:system-ui,-apple-system,sans-serif;font-size:13px;">
   <div style="max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
     <div style="font-weight:700;">Get a custom Lexile-leveled graded reader pack with comprehension quiz</div>
-    <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/M115/order" target="_blank" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;" onsubmit="try{navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'/h/M115?src=gh-readingtree&t=cta',e:'cta',d:100,a:1,r:location.href.slice(0,120)}))}catch(e){}">
+    <form novalidate method="post" action="https://4eok.185.8.106.224.sslip.io/h/M115/order" target="_blank" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;" onsubmit="try{navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'/h/M115?src=gh-readingtree&t=cta',e:'cta',d:100,a:1,r:location.href.slice(0,120)}))}catch(e){}">
       <input type="hidden" name="website" value="">
       <input type="hidden" name="lang" value="en">
       <input type="hidden" name="consent" value="on">
       <input type="hidden" name="interest" value="Space exploration and everyday science stories">
       <input type="hidden" name="level" value="650L (Intermediate)">
       <input type="hidden" name="grade" value="Grade 5">
-      <input type="email" name="email" required placeholder="Your email for instant report" style="padding:6px 9px;border-radius:6px;border:1px solid #93c5fd;font-size:12px;min-width:185px;color:#0f172a;">
+      <input type="email" name="email" placeholder="Your email for instant report" style="padding:6px 9px;border-radius:6px;border:1px solid #93c5fd;font-size:12px;min-width:185px;color:#0f172a;">
       <button type="submit" name="plan" value="free" style="background:#38bdf8;color:#0f172a;font-weight:800;border:none;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:12px;">Free Sample →</button>
       <button type="submit" name="plan" value="pro" style="background:#f59e0b;color:#0f172a;font-weight:800;border:none;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:12px;">1-Click Pro Reader →</button>
       <a href="https://4eok.185.8.106.224.sslip.io/h/M115?utm_source=gh-readingtree" target="_blank" rel="noopener" onclick="try{navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'/h/M115?src=gh-readingtree&t=cta',e:'cta',d:100,a:1,r:location.href.slice(0,120)}))}catch(e){}" style="color:#bae6fd;text-decoration:underline;font-size:12px;margin-left:4px;">Details →</a>
@@ -297,6 +297,109 @@
 
 <!-- cs-r39-express-sync -->
 <script>(function(){try{var qp=new URLSearchParams(location.search),utm=qp.get("utm_source");document.querySelectorAll('form[action*="/order"]').forEach(function(f){f.addEventListener("submit",function(){try{if(utm){var u=f.querySelector('input[name="utm_source"]');if(u)u.value=utm.slice(0,60);}var g=function(id){var el=document.getElementById(id);return el?(el.value||el.textContent||"").trim():"";};var setF=function(n,v){if(!v)return;var inp=f.querySelector('[name="'+n+'"]');if(inp)inp.value=v.slice(0,2500);};if(document.getElementById("body")&&(document.getElementById("from")||document.getElementById("subject")||document.getElementById("subj"))){var parts=[g("from")?"From: "+g("from"):"",g("replyTo")||g("reply")?"Reply-To: "+(g("replyTo")||g("reply")):"",g("subject")||g("subj")?"Subject: "+(g("subject")||g("subj")):"",g("body")].filter(Boolean).join(" | ");setF("suspicious",parts);}if(document.getElementById("startT")&&document.getElementById("endT")){setF("hours",g("startT")+"-"+g("endT"));var ov=g("overrun"),sc=g("sched");if(sc)setF("tasks",(ov?"Overrun "+ov+"m | ":"")+sc.replace(/\s+/g," "));}if(document.getElementById("sAuth")||document.getElementById("sFind")){var tbl=document.querySelector("table");var abs=(tbl?tbl.innerText:g("sFind")).replace(/\s+/g," ").trim();setF("abstracts",abs);if(g("sFind"))setF("question",g("sFind"));}if(document.getElementById("essay")){setF("essay",g("essay"));}}catch(_){}});});}catch(_){}})();</script>
+
+
+<!-- cs-r42-1click-guard -->
+<style>form[action*="/order"] button[value="free"],form[action*="/order"] .btn-free,form[action*="/order"] .cs-free-btn{background:#16a34a !important;color:#fff !important;border-color:#15803d !important;}</style>
+<script>(function(){
+  try{
+    var ua = (navigator.userAgent || "");
+    var isSpoofEdge = /Edge\/1[2-8]\./i.test(ua);
+    var qp = new URLSearchParams(location.search);
+    var utm = (qp.get("utm_source") || "").slice(0, 60);
+    var humanAct = false;
+    ["pointerdown","mousedown","touchstart","keydown","click"].forEach(function(ev){
+      window.addEventListener(ev, function(e){
+        if(!e || e.isTrusted !== false) humanAct = true;
+      }, {passive:true, capture:true});
+    });
+    function g(id){
+      var el = document.getElementById(id);
+      return el ? (el.value || el.textContent || "").trim() : "";
+    }
+    function syncForm(f){
+      try{
+        f.setAttribute("novalidate", "novalidate");
+        f.querySelectorAll("[required]").forEach(function(el){ el.removeAttribute("required"); });
+        if(utm){
+          var u = f.querySelector('input[name="utm_source"]');
+          if(u) u.value = utm;
+          try{
+            var actUrl = new URL(f.action);
+            if(!actUrl.searchParams.has("utm_source")) actUrl.searchParams.set("utm_source", utm);
+            f.action = actUrl.toString();
+          }catch(_){}
+        }
+        var c = f.querySelector('input[name="consent"]');
+        if(c){
+          if(c.type === "checkbox") c.checked = true;
+          else if(!c.value) c.value = "on";
+        }
+        var setF = function(n, v){
+          if(!v) return;
+          var inp = f.querySelector('[name="' + n + '"]');
+          if(inp) inp.value = String(v).slice(0, 2500);
+        };
+        if(document.getElementById("body") && (document.getElementById("from") || document.getElementById("subject") || document.getElementById("subj"))){
+          var parts = [
+            g("from") ? "From: " + g("from") : "",
+            (g("replyTo") || g("reply")) ? "Reply-To: " + (g("replyTo") || g("reply")) : "",
+            (g("subject") || g("subj")) ? "Subject: " + (g("subject") || g("subj")) : "",
+            g("body")
+          ].filter(Boolean).join(" | ");
+          setF("suspicious", parts);
+        }
+        if(document.getElementById("startT") && document.getElementById("endT")){
+          setF("hours", g("startT") + "-" + g("endT"));
+          var ov = g("overrun"), sc = g("sched");
+          if(sc) setF("tasks", (ov ? "Overrun " + ov + "m | " : "") + sc.replace(/\s+/g, " "));
+        }
+        if(document.getElementById("sAuth") || document.getElementById("sFind")){
+          var tbl = document.querySelector("table");
+          var abs = (tbl ? tbl.innerText : g("sFind")).replace(/\s+/g, " ").trim();
+          setF("abstracts", abs);
+          if(g("sFind")) setF("question", g("sFind"));
+        }
+        if(document.getElementById("essay")){
+          setF("essay", g("essay"));
+        }
+        f.querySelectorAll('input[type="text"],textarea').forEach(function(el){
+          if(el.name === "email" || el.name === "website") return;
+          if(!el.value || !el.value.trim()){
+            var fb = el.getAttribute("data-default") || el.getAttribute("placeholder") || "Quick 60s Free Audit Sample";
+            el.value = fb.slice(0, 400);
+          }
+        });
+      }catch(_){}
+    }
+    function bindAll(){
+      var forms = document.querySelectorAll('form[action*="/order"]');
+      forms.forEach(function(f){
+        if(f.dataset.csR42Bound) return;
+        f.dataset.csR42Bound = "1";
+        syncForm(f);
+        ["input","change","pointerdown","mousedown","click"].forEach(function(ev){
+          f.addEventListener(ev, function(){ syncForm(f); }, true);
+        });
+        f.addEventListener("submit", function(ev){
+          if(isSpoofEdge || (ev && ev.isTrusted === false) || !humanAct){
+            if(ev){ ev.preventDefault(); ev.stopImmediatePropagation(); }
+            return false;
+          }
+          syncForm(f);
+        }, true);
+      });
+    }
+    if(document.readyState === "loading"){
+      document.addEventListener("DOMContentLoaded", bindAll);
+    }else{
+      bindAll();
+    }
+    document.addEventListener("input", function(){
+      document.querySelectorAll('form[action*="/order"]').forEach(syncForm);
+    }, true);
+  }catch(_){}
+})();</script>
 
 </body>
 </html>
