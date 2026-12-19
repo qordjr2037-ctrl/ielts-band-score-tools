@@ -1,0 +1,22 @@
+{
+  "name": "email-phishing-analyzer-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency offline MCP server to score suspicious emails & URLs for phishing indicators and generate family/team anti-phishing checklists.",
+  "bin": {
+    "email-phishing-analyzer-mcp": "bin/email-phishing-analyzer-mcp.js"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "phishing",
+    "email-security",
+    "url-scanner",
+    "cybersecurity",
+    "security-awareness"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools"
+  }
+}

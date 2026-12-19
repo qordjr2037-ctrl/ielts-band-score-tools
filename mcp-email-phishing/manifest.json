@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "email-phishing-analyzer-mcp",
+  "display_name": "PhishGuard Email & URL Phishing Analyzer MCP",
+  "version": "1.0.0",
+  "description": "Analyze suspicious emails and URLs offline for spoofing, punycode homographs, urgency lures, and generate 5-minute phishing response checklists.",
+  "author": {
+    "name": "PhishGuard AI",
+    "url": "https://4eok.185.8.106.224.sslip.io/h/M111?utm_source=mcp-registry&utm_medium=manifest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/ielts-band-score-tools"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/ielts-band-score-tools/phishguard/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/email-phishing-analyzer-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/email-phishing-analyzer-mcp.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "analyze_phishing_email",
+      "description": "Score a suspicious email offline for 12+ phishing red flags, sender spoofing, and risky links."
+    },
+    {
+      "name": "inspect_suspicious_url",
+      "description": "Statically inspect a URL offline for punycode homographs, brand subdomain spoofing, risky TLDs, and IP hosts."
+    },
+    {
+      "name": "generate_phishing_drill_checklist",
+      "description": "Generate a 5-minute phishing response checklist and awareness drill scenario for families or small teams."
+    }
+  ]
+}
