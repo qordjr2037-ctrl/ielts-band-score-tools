@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IELTS Writing Task 2 Band 7+ Checklist &amp; Free Rubric Calculator</title>
+<meta name="description" content="Interactive 12-point IELTS Writing Task 2 Band 7.0-8.0 self-audit checklist based on official 4 criteria (TR, CC, LR, GRA) with instant score and shareable report.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/ielts-band-score-tools/ielts-writing-task-2-band-7-checklist/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IELTS Writing Task 2 Band 7+ Checklist & Rubric Calculator","url":"https://qordjr2037-ctrl.github.io/ielts-band-score-tools/ielts-writing-task-2-band-7-checklist/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is needed for Band 7 in IELTS Writing Task 2?","acceptedAnswer":{"@type":"Answer","text":"Address all parts of the prompt with a clear position throughout, use logical paragraphing with clear central topics, show less common lexical items with awareness of collocation, and produce frequent error-free complex sentences."}},{"@type":"Question","name":"How many words should an IELTS Task 2 essay be?","acceptedAnswer":{"@type":"Answer","text":"At least 250 words. Most Band 7-8 essays fall between 270 and 310 words with 4 well-developed paragraphs."}}]}</script>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:860px;margin:0 auto;padding:20px;line-height:1.55;color:#111827;background:#f9fafb}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px;margin:14px 0}
+label.chk{display:flex;gap:10px;padding:8px 6px;border-bottom:1px solid #f3f4f6;cursor:pointer;align-items:flex-start}
+.score{font-size:28px;font-weight:800;color:#1d4ed8}
+.btn{padding:9px 14px;border-radius:8px;border:1px solid #2563eb;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.btn-ghost{background:#fff;color:#1d4ed8}
+</style>
+</head>
+<body>
+<h1>IELTS Writing Task 2 Band 7+ Self-Audit Checklist</h1>
+<p>Check each criterion your draft meets across the 4 official IELTS rubrics (Task Response, Coherence &amp; Cohesion, Lexical Resource, Grammatical Range &amp; Accuracy) to estimate your band level.</p>
+
+<div id="cs-direct-order" style="margin:12px 0 18px;padding:14px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;color:#1e3a8a;">
+  <div style="font-weight:700;font-size:15px;margin-bottom:6px;">Get a Line-by-Line Band 7.5+ AI Rewrite &amp; Official Rubric Report (M103)</div>
+  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/M103/order" target="_blank" onsubmit="sendEv('cta')" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+    <input type="hidden" name="lang" value="en">
+    <input type="hidden" name="task_prompt" value="IELTS Writing Task 2 essay submitted from Band 7 Checklist">
+    <input type="hidden" name="essay" id="f_essay" value="Public transportation reduces congestion and emissions while improving urban mobility. Although road expansion helps rural commuters, prioritizing rail and bus networks yields higher long-term economic and environmental returns.">
+    <input type="hidden" name="target_band" value="7.5">
+    <input type="hidden" name="consent" value="on">
+    <input type="email" name="email" placeholder="Email for delivery (optional)" style="padding:8px 10px;border:1px solid #93c5fd;border-radius:6px;font-size:13px;min-width:220px;flex:1;">
+    <button type="submit" name="plan" value="free" class="btn btn-ghost">Try 1 Free Evaluation</button>
+    <button type="submit" class="btn">Full Report $14.99 →</button>
+  </form>
+</div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <div>Estimated Band <span class="score" id="bandOut">5.5</span> (<span id="cntOut">0</span>/12)</div>
+    <button type="button" class="btn btn-ghost" onclick="copyShare()">Copy Shareable #r= Link</button>
+  </div>
+  <div id="list" style="margin-top:12px;"></div>
+</div>
+
+<div class="card">
+  <h2>Quick Essay Word Count Check (Optional)</h2>
+  <textarea id="draft" rows="5" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;box-sizing:border-box;" placeholder="Paste your Task 2 essay here (250+ words recommended)..." oninput="updWords()"></textarea>
+  <div style="margin-top:6px;font-size:13px;color:#4b5563;">Word count <strong id="wc">0</strong> (Target 270-310 words) · <a href="https://4eok.185.8.106.224.sslip.io/h/M103?utm_source=gh-ielts-checklist" onclick="sendEv('cta')" style="color:#2563eb;font-weight:600;">Open Full BandReady AI →</a></div>
+</div>
+
+<div id="cs-cross-hub" style="margin:24px auto 12px;padding:12px 16px;border-top:1px solid #e5e7eb;font-size:13px;color:#4b5563;">
+  <strong>More Free Study Tools</strong> —
+  <a href="https://qordjr2037-ctrl.github.io/ielts-band-score-tools/" style="margin:0 6px;color:#2563eb;">IELTS Band Calculator</a>·
+  <a href="https://qordjr2037-ctrl.github.io/upsc-answer-tools/" style="margin:0 6px;color:#2563eb;">UPSC Mains Timer</a>·
+  <a href="https://qordjr2037-ctrl.github.io/aws-saa-c03-exam-mcp/" style="margin:0 6px;color:#2563eb;">AWS SAA-C03 Calculator</a>·
+  <a href="https://qordjr2037-ctrl.github.io/medical-spanish-roleplay-mcp/" style="margin:0 6px;color:#2563eb;">Medical Spanish Roleplay</a>·
+  <a href="https://qordjr2037-ctrl.github.io/python-excel-automation-mcp/" style="margin:0 6px;color:#2563eb;">Python Excel Automation</a>·
+  <a href="https://qordjr2037-ctrl.github.io/ielts-band-score-tools/paperradar/" style="margin:0 6px;color:#2563eb;">PaperRadar Matrix</a>·
+  <a href="https://qordjr2037-ctrl.github.io/ielts-band-score-tools/daypilot/" style="margin:0 6px;color:#2563eb;">DayPilot Time-Blocking</a>
+</div>
+
+<script>
+const ITEMS=[
+  ["TR","Addresses ALL parts of the prompt (not just one side)"],
+  ["TR","Clear, consistent position stated in intro and maintained in conclusion"],
+  ["TR","Each body paragraph extends main ideas with concrete reasons/examples"],
+  ["CC","4 clear paragraphs (Intro, Body 1, Body 2, Conclusion) with one central topic each"],
+  ["CC","Cohesive devices used naturally (not mechanical Firstly/Secondly/Moreover every line)"],
+  ["CC","Clear referencing (this, these, such policies, the former) without ambiguity"],
+  ["LR","Uses topic-specific collocations (e.g., urban congestion, fiscal sustainability)"],
+  ["LR","Avoids repeating the exact same prompt words; paraphrases naturally"],
+  ["LR","Word choice errors are rare and never obscure meaning"],
+  ["GRA","Mixes simple, compound, and complex sentences (subordinate/relative clauses)"],
+  ["GRA","Majority of sentences are error-free in tense, agreement, and articles"],
+  ["GRA","Meets 250+ words (ideal 270-310) with accurate punctuation"]
+];
+const t0=Date.now(); let act=0;
+function sendEv(e){
+  try{
+    const payload=JSON.stringify({p:'/h/M103?src=gh-ielts&t='+e+'&utm_source=gh-ielts-checklist',e:e,d:Date.now()-t0,a:act,r:(document.referrer||'').slice(0,180)});
+    navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b', payload);
+  }catch(_){}
+}
+const list=document.getElementById('list');
+ITEMS.forEach((it,i)=>{
+  const lb=document.createElement('label'); lb.className='chk';
+  lb.innerHTML='<input type="checkbox" data-i="'+i+'" onchange="calc()"><span><strong>['+it[0]+']</strong> '+it[1]+'</span>';
+  list.appendChild(lb);
+});
+function calc(){
+  act++;
+  const chks=[...document.querySelectorAll('#list input')];
+  const n=chks.filter(c=>c.checked).length;
+  const band=(5.5 + n*0.25).toFixed(1).replace('.2','.0').replace('.7','.5');
+  document.getElementById('cntOut').textContent=n;
+  document.getElementById('bandOut').textContent=band;
+  const bits=chks.map(c=>c.checked?'1':'0').join('');
+  history.replaceState(null,'','#r='+bits);
+  if(act===1) sendEv('run');
+}
+function updWords(){
+  const txt=document.getElementById('draft').value.trim();
+  const w=txt?txt.split(/\s+/).length:0;
+  document.getElementById('wc').textContent=w;
+  if(txt.length>40) document.getElementById('f_essay').value=txt.slice(0,5500);
+}
+function copyShare(){
+  sendEv('share');
+  navigator.clipboard && navigator.clipboard.writeText(location.href);
+  alert('Copied shareable checklist link: '+location.href);
+}
+(function init(){
+  const m=location.hash.match(/r=([01]{12})/);
+  if(m){
+    [...document.querySelectorAll('#list input')].forEach((c,i)=>{if(m[1][i]==='1')c.checked=true;});
+    calc();
+  }
+  sendEv('load');
+})();
+</script>
+</body>
+</html>
