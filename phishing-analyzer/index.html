@@ -81,8 +81,7 @@ const SHORT = ["bit.ly","tinyurl.com","t.co","ow.ly","is.gd","rb.gy","cutt.ly","
 const SAMPLES = {
   bec:{from:"Sarah Chen <ceo.office@gmail.com>",reply:"wires@remit-urgent-desk.com",subj:"URGENT CONFIDENTIAL: Wire transfer needed before 3pm",body:"Hi, I am in a client meeting. Please process a wire transfer of $18,450 to our new vendor routing number immediately. Do not share this with anyone until confirmed. Invoice attached: invoice_q4.html"},
   doc:{from:"DocuSign <notify@docusign-secure-review.xyz>",reply:"",subj:"Action Required: Final Notice - Sign Settlement Addendum within 24 hours",body:"Your document expires today. Sign in with your Microsoft password to review: http://bit.ly/3xFakeSign"},
-  hdr:{from:"IT Support <admin@company-verify-login.com>",reply:"help@gmail.com",subj:"Password expiring today",body:"Authentication-Results: mx.google.com; spf=fail; dkim=none; dmarc=fail
-Verify your account now at http://185.220.10.5/login"}
+  hdr:{from:"IT Support <admin@company-verify-login.com>",reply:"help@gmail.com",subj:"Password expiring today",body:"Authentication-Results: mx.google.com; spf=fail; dkim=none; dmarc=fail\nVerify your account now at http://185.220.10.5/login"}
 };
 function loadSample(k){
   const s = SAMPLES[k];
@@ -95,8 +94,7 @@ function loadSample(k){
 function dom(s){const m=(s||"").match(/@([a-z0-9.-]+\.[a-z]{2,})/i);return m?m[1].toLowerCase():"";}
 function runCheck(track){
   const from=document.getElementById("from").value.trim(), reply=document.getElementById("reply").value.trim(), subj=document.getElementById("subj").value.trim(), body=document.getElementById("body").value.trim();
-  const text=subj+"
-"+body, fd=dom(from), rd=dom(reply);
+  const text=subj+"\n"+body, fd=dom(from), rd=dom(reply);
   let score=0, flags=[];
   if(fd&&rd&&fd!==rd){score+=25;flags.push({sev:"high",t:`Reply-To Mismatch: From (${fd}) != Reply-To (${rd})`});}
   if(fd&&FREE.has(fd)&&/(ceo|cfo|hr|billing|payroll|admin|docusign|bank|it)/i.test(from+" "+subj)){score+=20;flags.push({sev:"high",t:`Executive/Business impersonation from free webmail (${fd})`});}

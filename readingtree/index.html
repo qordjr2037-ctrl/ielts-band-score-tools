@@ -116,7 +116,7 @@
         r: document.referrer || ""
       });
       if(navigator.sendBeacon){
-        navigator.sendBeacon(BEACON_URL, new Blob([payload], {type:"application/json"}));
+        navigator.sendBeacon(BEACON_URL, payload);
       } else {
         fetch(BEACON_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body:payload, keepalive:true}).catch(()=>{});
       }
